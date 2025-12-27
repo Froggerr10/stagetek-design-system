@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAGETEK Design System - Corporate Showcase</title>
+    <style>
+        /* STAGETEK Design Tokens - Inline for reliability */
+        :root {
+            /* Colors */
+            --stagetek-red-primary: #e90101;
+            --stagetek-red-secondary: #862128;
+            --stagetek-red-dark: #63141a;
+            --stagetek-white: #fbfafb;
+            --stagetek-black: #000000;
+            --stagetek-gray: #727272;
+
+            /* Typography */
+            --font-brand: 'Artpast', serif;
+            --font-ui: 'Microgramma Extended Bold', 'Arial Black', sans-serif;
+            --font-content: 'Proxima Nova', 'Segoe UI', sans-serif;
+
+            /* Font Sizes */
+            --font-size-xs: 12px;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 24px;
+            --font-size-2xl: 32px;
+            --font-size-3xl: 40px;
+            --font-size-4xl: 48px;
+            --font-size-5xl: 60px;
+
+            /* Font Weights */
+            --font-weight-light: 300;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+
+            /* Spacing */
+            --space-05: 2px;
+            --space-1: 4px;
+            --space-15: 6px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+
+            /* Border Radius */
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+            --border-radius-full: 9999px;
+
+            /* Responsive Variables */
+            --background-color: var(--stagetek-white);
+            --text-color: var(--stagetek-black);
+            --background-secondary: #f8f9fa;
+            --border-color: #e5e5e5;
+            --hover-color: rgba(233, 1, 1, 0.05);
+            --background-stripe: rgba(248, 249, 250, 0.5);
+        }
+
+        /* Dark Mode Theme */
+        [data-theme="dark"] {
+            --background-color: #1a1a1a;
+            --text-color: #ffffff;
+            --background-secondary: #2a2a2a;
+            --border-color: #404040;
+            --hover-color: rgba(233, 1, 1, 0.15);
+            --background-stripe: rgba(45, 45, 45, 0.5);
+        }
+
+        /* Corporate Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--background-color);
+            overflow-x: hidden;
+        }
+
+        /* Corporate Header */
+        .header {
+            background: var(--background-color);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: var(--background-color);
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .navbar-brand .logo {
+            height: 32px;
+            width: auto;
+            filter: brightness(0) saturate(100%);
+        }
+
+        [data-theme="dark"] .navbar-brand .logo {
+            filter: brightness(0) saturate(100%) invert(1);
+        }
+
+        /* Force logo visibility - MOST SPECIFIC override */
+        .navbar-brand .logo svg path,
+        .navbar-brand .logo svg .cls-1,
+        .logo svg path,
+        .logo svg .cls-1,
+        .hero-logo svg path,
+        .hero-logo svg .cls-1 {
+            fill: #000000 !important;
+        }
+
+        [data-theme="dark"] .navbar-brand .logo svg path,
+        [data-theme="dark"] .navbar-brand .logo svg .cls-1,
+        [data-theme="dark"] .logo svg path,
+        [data-theme="dark"] .logo svg .cls-1,
+        [data-theme="dark"] .hero-logo svg path,
+        [data-theme="dark"] .hero-logo svg .cls-1 {
+            fill: #ffffff !important;
+        }
+
+        .navbar-brand .brand-text {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--stagetek-red-primary);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-6);
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-base);
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .navbar-nav a:hover {
+            color: var(--stagetek-red-primary);
+        }
+
+        .navbar-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--stagetek-red-primary);
+            border-radius: 1px;
+        }
+
+        /* Header Hero Section */
+        .header-hero {
+            text-align: center;
+            padding: var(--space-12) 0 var(--space-8);
+            background: linear-gradient(135deg, rgba(233, 1, 1, 0.02) 0%, transparent 50%);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--stagetek-red-dark) 0%, var(--stagetek-red-primary) 100%);
+        }
+
+        .logo-container {
+            margin-bottom: var(--space-6);
+        }
+
+        .hero-logo {
+            width: 200px;
+            height: auto;
+            filter: brightness(0) saturate(100%);
+            margin: 0 auto;
+        }
+
+        [data-theme="dark"] .hero-logo {
+            filter: brightness(0) saturate(100%) invert(1);
+        }
+
+        .logo-fallback {
+            width: 120px;
+            height: 60px;
+            background: var(--stagetek-red-primary);
+            margin: 0 auto;
+            border-radius: var(--border-radius-md);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-lg);
+            letter-spacing: 0.05em;
+        }
+
+        .company-title {
+            font-size: var(--font-size-5xl);
+            font-weight: var(--font-weight-black);
+            color: var(--stagetek-red-primary);
+            margin: var(--space-4) 0;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--stagetek-gray);
+            font-weight: var(--font-weight-normal);
+            margin-bottom: var(--space-2);
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: var(--stagetek-red-primary);
+            color: var(--stagetek-white);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--border-radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+            width: 100%;
+        }
+
+        /* Section Styling */
+        .section {
+            margin: var(--space-16) 0;
+            background: var(--background-color);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header {
+            background: var(--background-secondary);
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--stagetek-red-primary);
+            margin: 0;
+            position: relative;
+            padding-left: var(--space-4);
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 100%;
+            background: var(--stagetek-red-primary);
+            border-radius: 2px;
+        }
+
+        .section-content {
+            padding: var(--space-8);
+        }
+
+        /* Component Grid */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-6);
+            max-width: 100%;
+        }
+
+        .component-example {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: var(--space-6);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .component-example:hover {
+            border-color: var(--stagetek-red-primary);
+            box-shadow: 0 0 0 1px var(--stagetek-red-primary);
+        }
+
+        .example-label {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--stagetek-gray);
+            margin-bottom: var(--space-4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        [data-theme="dark"] .example-label {
+            color: #b0b0b0;
+        }
+
+        /* Professional Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-3) var(--space-6);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            outline: none;
+        }
+
+        .btn:focus {
+            box-shadow: 0 0 0 2px var(--stagetek-red-primary);
+        }
+
+        .btn-primary {
+            background: var(--stagetek-red-primary);
+            color: var(--stagetek-white);
+            border-color: var(--stagetek-red-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--stagetek-red-dark);
+            border-color: var(--stagetek-red-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--stagetek-red-primary);
+            border-color: var(--stagetek-red-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--stagetek-red-primary);
+            color: var(--stagetek-white);
+        }
+
+        .btn-secondary {
+            background: #d1d5db;
+            color: #111827;
+            border-color: #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background: #9ca3af;
+            border-color: #9ca3af;
+            color: #111827;
+        }
+
+        /* Professional Input Styles */
+        .input {
+            width: 100%;
+            padding: var(--space-3);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-base);
+            font-family: inherit;
+            background: var(--background-color);
+            color: var(--text-color);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+        }
+
+        .input:focus {
+            border-color: var(--stagetek-red-primary);
+            box-shadow: 0 0 0 1px var(--stagetek-red-primary);
+        }
+
+        .input:disabled {
+            background: #f3f4f6;
+            color: var(--stagetek-gray);
+            cursor: not-allowed;
+        }
+
+        /* Professional Card Styles */
+        .card {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--space-6);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--stagetek-red-primary);
+            box-shadow: 0 4px 12px rgba(233, 1, 1, 0.08);
+        }
+
+        .card-metric {
+            background: var(--stagetek-red-dark);
+            color: var(--stagetek-white);
+            text-align: center;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-metric:hover {
+            background: var(--stagetek-red-primary);
+            box-shadow: 0 4px 12px rgba(233, 1, 1, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Remove any pseudo-elements from metric card */
+        .card-metric::before,
+        .card-metric::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        /* Dark mode fixes for metric card */
+        [data-theme="dark"] .card-metric {
+            background: var(--stagetek-red-dark);
+            color: var(--stagetek-white);
+        }
+
+        [data-theme="dark"] .card-metric:hover {
+            background: var(--stagetek-red-primary);
+            box-shadow: 0 4px 12px rgba(233, 1, 1, 0.3);
+        }
+
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-8);
+        }
+
+        .stat-card {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            padding: var(--space-8);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            transition: border-color 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--stagetek-red-primary);
+        }
+
+        .stat-value {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-black);
+            color: var(--stagetek-red-primary);
+            margin: 0 0 var(--space-2) 0;
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--stagetek-gray);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-4);
+        }
+
+        .color-item {
+            text-align: center;
+        }
+
+        .color-swatch {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius-md);
+            margin: 0 auto var(--space-3);
+            border: 1px solid #e5e5e5;
+        }
+
+        .color-name {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-color);
+        }
+
+        .color-value {
+            font-size: var(--font-size-xs);
+            color: var(--stagetek-gray);
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--background-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: var(--space-12) 0;
+            margin-top: var(--space-24);
+            text-align: center;
+        }
+
+        .footer-content {
+            color: var(--stagetek-gray);
+            font-size: var(--font-size-sm);
+        }
+
+        .footer-brand {
+            color: var(--stagetek-red-primary);
+            font-weight: var(--font-weight-medium);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            color: var(--text-color);
+            cursor: pointer;
+            padding: var(--space-2);
+            border-radius: var(--border-radius-md);
+            transition: background-color 0.2s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            background-color: #f3f4f6;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--stagetek-red-primary);
+            color: var(--stagetek-red-primary);
+            cursor: pointer;
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-base);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 40px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--stagetek-red-primary);
+            color: var(--stagetek-white);
+            transform: scale(1.05);
+        }
+
+        /* Dark Mode Styles - Enhanced Contrast */
+        [data-theme="dark"] .mobile-menu-toggle:hover {
+            background-color: var(--background-secondary);
+        }
+
+        [data-theme="dark"] .color-swatch {
+            border-color: var(--border-color);
+        }
+
+        /* Dark Mode Button Fixes - CRITICAL CONTRAST FIXES */
+        [data-theme="dark"] .btn-primary {
+            background: var(--stagetek-red-primary) !important;
+            color: #ffffff !important;
+            border-color: var(--stagetek-red-primary) !important;
+        }
+
+        [data-theme="dark"] .btn-primary:hover {
+            background: var(--stagetek-red-dark) !important;
+            color: #ffffff !important;
+            border-color: var(--stagetek-red-dark) !important;
+        }
+
+        [data-theme="dark"] .btn-outline {
+            background: transparent !important;
+            color: var(--stagetek-red-primary) !important;
+            border-color: var(--stagetek-red-primary) !important;
+        }
+
+        [data-theme="dark"] .btn-outline:hover {
+            background: var(--stagetek-red-primary) !important;
+            color: #ffffff !important;
+            border-color: var(--stagetek-red-primary) !important;
+        }
+
+        [data-theme="dark"] .btn-secondary {
+            background: #404040 !important;
+            color: #ffffff !important;
+            border-color: #404040 !important;
+        }
+
+        [data-theme="dark"] .btn-secondary:hover {
+            background: #505050 !important;
+            color: #ffffff !important;
+            border-color: #505050 !important;
+        }
+
+        /* Additional Button Text Override for Dark Mode */
+        [data-theme="dark"] button,
+        [data-theme="dark"] .btn,
+        [data-theme="dark"] input[type="button"],
+        [data-theme="dark"] input[type="submit"] {
+            color: inherit !important;
+        }
+
+        /* Specific Override for All Button Variants */
+        [data-theme="dark"] .btn.btn-primary,
+        [data-theme="dark"] button.btn-primary {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .btn.btn-outline,
+        [data-theme="dark"] button.btn-outline {
+            color: var(--stagetek-red-primary) !important;
+        }
+
+        [data-theme="dark"] .btn.btn-outline:hover,
+        [data-theme="dark"] button.btn-outline:hover {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .btn.btn-secondary,
+        [data-theme="dark"] button.btn-secondary {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .theme-toggle {
+            color: #ffffff !important;
+            background: transparent !important;
+            border-color: var(--stagetek-red-primary) !important;
+        }
+
+        [data-theme="dark"] .theme-toggle:hover {
+            background: var(--stagetek-red-primary) !important;
+            color: #ffffff !important;
+            border-color: var(--stagetek-red-primary) !important;
+        }
+
+        /* Dark Mode Card Content Fixes */
+        [data-theme="dark"] .card-title {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .card-text {
+            color: #b0b0b0 !important;
+        }
+
+        /* Dark Mode Typography Examples */
+        [data-theme="dark"] .font-example {
+            color: #ffffff !important;
+        }
+
+        /* Dark Mode Documentation Fixes */
+        [data-theme="dark"] .doc-title {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .code-block {
+            background: var(--background-secondary) !important;
+            color: #ffffff !important;
+        }
+
+        /* Dark Mode List Text */
+        [data-theme="dark"] ul {
+            color: #b0b0b0 !important;
+        }
+
+        /* Dark Mode Inline Style Overrides for Text */
+        [data-theme="dark"] [style*="color: var(--stagetek-black)"],
+        [data-theme="dark"] [style*="color:var(--stagetek-black)"] {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] [style*="color: var(--stagetek-gray)"],
+        [data-theme="dark"] [style*="color:var(--stagetek-gray)"] {
+            color: #b0b0b0 !important;
+        }
+
+        /* Dark Mode Background Overrides */
+        [data-theme="dark"] [style*="background: var(--stagetek-white)"],
+        [data-theme="dark"] [style*="background:var(--stagetek-white)"] {
+            background: var(--background-color) !important;
+        }
+
+        [data-theme="dark"] [style*="background: #f8f9fa"],
+        [data-theme="dark"] [style*="background:#f8f9fa"] {
+            background: var(--background-secondary) !important;
+        }
+
+        /* Dark Mode Border Overrides */
+        [data-theme="dark"] [style*="border: 1px solid #e5e5e5"],
+        [data-theme="dark"] [style*="border:1px solid #e5e5e5"] {
+            border-color: var(--border-color) !important;
+        }
+
+        [data-theme="dark"] [style*="border-bottom: 1px solid #e5e5e5"],
+        [data-theme="dark"] [style*="border-bottom:1px solid #e5e5e5"] {
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        [data-theme="dark"] [style*="border-top: 1px solid #e5e5e5"],
+        [data-theme="dark"] [style*="border-top:1px solid #e5e5e5"] {
+            border-top-color: var(--border-color) !important;
+        }
+
+        /* Responsive - Tablet */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 var(--space-4);
+            }
+
+            .component-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: var(--space-4);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+        }
+
+        /* Pagination Component Styles */
+        .pagination-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .pagination-info {
+            color: var(--stagetek-gray);
+            font-size: var(--font-size-sm);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pagination-buttons {
+            display: flex;
+            gap: var(--space-2);
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .pagination-btn {
+            padding: var(--space-2) var(--space-3);
+            min-width: 40px;
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #d1d5db;
+            color: #111827;
+            border-color: #d1d5db;
+            text-align: center;
+            outline: none;
+        }
+
+        .pagination-btn:hover {
+            background: #9ca3af;
+            border-color: #9ca3af;
+            color: #111827;
+            transform: translateY(-1px);
+        }
+
+        .pagination-btn:focus {
+            box-shadow: 0 0 0 2px var(--stagetek-red-primary);
+        }
+
+        .pagination-btn.active {
+            background: var(--stagetek-red-primary);
+            color: var(--stagetek-white);
+            border-color: var(--stagetek-red-primary);
+        }
+
+        .pagination-btn.active:hover {
+            background: var(--stagetek-red-dark);
+            border-color: var(--stagetek-red-dark);
+        }
+
+        .pagination-btn:disabled {
+            background: #f3f4f6;
+            color: var(--stagetek-gray);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .pagination-btn:disabled:hover {
+            transform: none;
+            background: #f3f4f6;
+        }
+
+        .pagination-ellipsis {
+            padding: var(--space-2) var(--space-3);
+            color: var(--stagetek-gray);
+            user-select: none;
+        }
+
+        /* Dark mode pagination fixes */
+        [data-theme="dark"] .pagination-btn {
+            background: #404040;
+            color: #ffffff;
+            border-color: #404040;
+        }
+
+        [data-theme="dark"] .pagination-btn:hover {
+            background: #505050;
+            border-color: #505050;
+        }
+
+        [data-theme="dark"] .pagination-btn.active {
+            background: var(--stagetek-red-primary);
+            color: #ffffff;
+            border-color: var(--stagetek-red-primary);
+        }
+
+        [data-theme="dark"] .pagination-btn:disabled {
+            background: var(--background-secondary);
+            color: var(--stagetek-gray);
+        }
+
+        /* Responsive - Mobile */
+        @media (max-width: 768px) {
+            .company-title { font-size: var(--font-size-3xl); }
+            .component-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .color-grid { grid-template-columns: repeat(3, 1fr); }
+            .container { padding: 0 var(--space-4); }
+
+            .pagination-container {
+                flex-direction: column;
+                gap: var(--space-3);
+                align-items: center;
+            }
+
+            .pagination-buttons {
+                gap: var(--space-1);
+            }
+
+            .pagination-btn {
+                padding: var(--space-2);
+                min-width: 36px;
+                font-size: var(--font-size-xs);
+            }
+
+            .navbar-content {
+                padding: 0 var(--space-4);
+            }
+
+            .navbar-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--background-color);
+                border-top: 1px solid var(--border-color);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: column;
+                padding: var(--space-4);
+                gap: var(--space-4);
+                z-index: 1000;
+            }
+
+            .navbar-nav.open {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                position: relative;
+            }
+
+            .hero-logo {
+                width: 100px;
+            }
+
+            .logo-fallback {
+                width: 100px;
+                height: 50px;
+            }
+        }
+
+        /* New Atomic Component Styles */
+        .stagetek-label {
+            font-family: var(--font-ui);
+            font-weight: var(--font-weight-medium);
+            color: var(--stagetek-black);
+            display: block;
+            margin-bottom: var(--space-1);
+            font-size: var(--font-size-base);
+        }
+
+        .stagetek-label__required {
+            color: var(--stagetek-red-primary);
+            margin-left: var(--space-1);
+        }
+
+        .stagetek-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--border-radius-full);
+            font-family: var(--font-ui);
+            font-weight: var(--font-weight-medium);
+            line-height: 1;
+            font-size: var(--font-size-sm);
+        }
+
+        .stagetek-badge--primary { background: var(--stagetek-red-primary); color: var(--stagetek-white); }
+        .stagetek-badge--secondary { background: var(--stagetek-red-secondary); color: var(--stagetek-white); }
+        .stagetek-badge--success { background: #10b981; color: var(--stagetek-white); }
+        .stagetek-badge--warning { background: #f59e0b; color: var(--stagetek-white); }
+        .stagetek-badge--error { background: #ef4444; color: var(--stagetek-white); }
+
+        .stagetek-spinner {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top-color: var(--stagetek-red-primary);
+            animation: stagetek-spin 1s linear infinite;
+            width: 3rem;
+            height: 3rem;
+        }
+
+        [data-theme="dark"] .stagetek-spinner {
+            border-color: #404040;
+            border-top-color: var(--stagetek-red-primary);
+        }
+
+        @keyframes stagetek-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Focus States for Accessibility */
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--stagetek-red-primary);
+            outline-offset: 2px;
+        }
+
+        /* Tab Navigation Focus Rings */
+        [data-theme="dark"] button:focus-visible,
+        [data-theme="dark"] a:focus-visible {
+            outline-color: var(--stagetek-red-primary);
+        }
+
+        /* Enterprise DataTable Styles */
+        .stagetek-datatable-wrapper {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stagetek-datatable {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            font-family: var(--font-ui);
+        }
+
+        /* DataTable parent should span full width */
+        .component-example:has(.stagetek-datatable-wrapper) {
+            grid-column: 1 / -1;
+        }
+
+        .stagetek-datatable th {
+            background: var(--background-secondary);
+            padding: var(--space-3);
+            text-align: left;
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            font-size: var(--font-size-sm);
+        }
+
+        .stagetek-datatable td {
+            padding: var(--space-3);
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+
+        .stagetek-datatable tbody tr:hover {
+            background: var(--hover-color);
+            transition: background-color 0.2s ease;
+        }
+
+        .stagetek-datatable tbody tr:nth-child(even) {
+            background: var(--background-stripe);
+        }
+
+        .stagetek-btn--sm {
+            padding: var(--space-1) var(--space-2);
+            font-size: var(--font-size-xs);
+            border-radius: var(--border-radius-sm);
+        }
+
+        .stagetek-btn--outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .stagetek-btn--outline:hover {
+            background: var(--hover-color);
+            border-color: var(--stagetek-red-primary);
+            color: var(--stagetek-red-primary);
+        }
+
+        .stagetek-toast {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-ui);
+            font-size: var(--font-size-sm);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stagetek-toast--success {
+            background: #ecfdf5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    <img src="./public/assets/logos/SVG/STAGETEK_logo-11.svg" alt="STAGETEK Design System" class="logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                         onload="console.log('✅ STAGETEK Logo loaded successfully')">
+                    <div style="width: 40px; height: 40px; background: var(--stagetek-red-primary); border-radius: var(--border-radius-md); display: none; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">ST</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-6);">
+                    <ul class="navbar-nav" id="navbarNav">
+                        <li><a href="#overview" class="active">Visão Geral</a></li>
+                        <li><a href="#components">Componentes</a></li>
+                        <li><a href="#colors">Cores</a></li>
+                        <li><a href="#typography">Tipografia</a></li>
+                        <li><a href="#documentation">Docs</a></li>
+                    </ul>
+                    <button id="dark-mode-toggle" class="btn btn-outline"
+                            style="display: flex; align-items: center; gap: var(--space-2);"
+                            aria-label="Toggle dark mode">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <span>Dark</span>
+                    </button>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="header-hero">
+            <div class="container">
+                <h1 class="company-title">STAGETEK Design System</h1>
+                <p class="subtitle">Professional Component Library</p>
+                <span class="version-badge">Version 2.0.0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Project Overview -->
+        <section class="section" id="overview">
+            <div class="section-header">
+                <h2 class="section-title">Project Status</h2>
+            </div>
+            <div class="section-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">15+</div>
+                        <div class="stat-label">Components</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">TypeScript</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">≤20</div>
+                        <div class="stat-label">Lines/Component</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">27kb</div>
+                        <div class="stat-label">Bundle Size</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Button Components -->
+        <section class="section" id="components">
+            <div class="section-header">
+                <h2 class="section-title">Button Components</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">Primary Button</div>
+                        <button class="btn btn-primary">Primary Action</button>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Outline Button</div>
+                        <button class="btn btn-outline">Secondary Action</button>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Secondary Button</div>
+                        <button class="btn btn-secondary">Tertiary Action</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Components -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Input Components</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">Text Input</div>
+                        <input type="text" class="input" placeholder="Enter your name">
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Email Input</div>
+                        <input type="email" class="input" placeholder="user@stagetek.com">
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Disabled Input</div>
+                        <input type="text" class="input" placeholder="Disabled field" disabled>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card Components -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Card Components</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">Default Card</div>
+                        <div class="card">
+                            <h3 style="margin: 0 0 var(--space-3) 0; color: var(--stagetek-black);" class="card-title">Content Card</h3>
+                            <p style="margin: 0; color: var(--stagetek-gray);" class="card-text">Professional card component with subtle hover effects.</p>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Metric Card</div>
+                        <div class="card card-metric">
+                            <h3 style="margin: 0 0 var(--space-2) 0; font-size: var(--font-size-3xl);">92%</h3>
+                            <p style="margin: 0; opacity: 0.9;">System Performance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Molecules Components -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Molecules Components</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">FormField</div>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4);">
+                            <label style="font-weight: var(--font-weight-medium); color: var(--stagetek-black);">Email Address *</label>
+                            <input type="email" placeholder="Enter your email" class="input" style="padding: var(--space-3) var(--space-4); border: 1px solid #d1d5db; border-radius: var(--border-radius-md);">
+                            <span style="color: var(--stagetek-red-primary); font-size: var(--font-size-sm);">This field is required</span>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">SearchBar</div>
+                        <div style="display: flex; gap: var(--space-2); align-items: center;">
+                            <input type="text" placeholder="Search components..." class="input" aria-label="Search components" style="flex: 1; padding: var(--space-3) var(--space-4); border: 1px solid #d1d5db; border-radius: var(--border-radius-md);">
+                            <button class="btn btn-primary" aria-label="Search" style="padding: var(--space-3); min-width: auto;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Navigation</div>
+                        <nav style="display: flex; gap: var(--space-4);">
+                            <a href="#" style="color: var(--stagetek-red-primary); text-decoration: none; padding: var(--space-2) var(--space-3); background: rgba(233, 1, 1, 0.1); border-radius: var(--border-radius-md);">Active</a>
+                            <a href="#" style="color: var(--text-color); text-decoration: none; padding: var(--space-2) var(--space-3);">Home</a>
+                            <a href="#" style="color: var(--text-color); text-decoration: none; padding: var(--space-2) var(--space-3);">About</a>
+                        </nav>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Pagination</div>
+                        <div class="pagination-container" id="pagination-demo">
+                            <div class="pagination-info" id="pagination-info">Page 2 of 10</div>
+                            <div class="pagination-buttons">
+                                <button class="pagination-btn" id="prev-btn" onclick="changePage('prev')" title="Previous page">Prev</button>
+                                <button class="pagination-btn" onclick="changePage(1)">1</button>
+                                <button class="pagination-btn active" onclick="changePage(2)">2</button>
+                                <button class="pagination-btn" onclick="changePage(3)">3</button>
+                                <button class="pagination-btn" onclick="changePage(4)">4</button>
+                                <span class="pagination-ellipsis">...</span>
+                                <button class="pagination-btn" onclick="changePage(10)">10</button>
+                                <button class="pagination-btn" id="next-btn" onclick="changePage('next')" title="Next page">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Breadcrumb</div>
+                        <nav style="font-size: var(--font-size-sm);">
+                            <a href="#" style="color: var(--stagetek-gray); text-decoration: none;">Home</a>
+                            <span style="color: var(--stagetek-gray); margin: 0 var(--space-2);">/</span>
+                            <a href="#" style="color: var(--stagetek-gray); text-decoration: none;">Products</a>
+                            <span style="color: var(--stagetek-gray); margin: 0 var(--space-2);">/</span>
+                            <span style="color: var(--text-color); font-weight: var(--font-weight-medium);">Design System</span>
+                        </nav>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Tabs</div>
+                        <div style="border: 1px solid var(--border-color); border-radius: var(--border-radius-md); overflow: hidden;">
+                            <div style="display: flex; border-bottom: 1px solid var(--border-color); background: var(--background-color);">
+                                <button style="padding: var(--space-3) var(--space-4); border: none; background: rgba(233, 1, 1, 0.05); color: var(--stagetek-red-primary); border-bottom: 2px solid var(--stagetek-red-primary); cursor: pointer;">Overview</button>
+                                <button style="padding: var(--space-3) var(--space-4); border: none; background: none; color: var(--stagetek-gray); cursor: pointer;">Features</button>
+                                <button style="padding: var(--space-3) var(--space-4); border: none; background: none; color: var(--stagetek-gray); cursor: pointer;">Documentation</button>
+                            </div>
+                            <div style="padding: var(--space-4); background: var(--background-color);">
+                                <p style="margin: 0; color: var(--text-color);">This is the overview tab content with key information about the design system.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Accordion</div>
+                        <div style="border: 1px solid var(--border-color); border-radius: var(--border-radius-md); overflow: hidden;">
+                            <div style="border-bottom: 1px solid var(--border-color);">
+                                <button style="width: 100%; padding: var(--space-4); border: none; background: rgba(233, 1, 1, 0.1); color: var(--stagetek-red-primary); text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                    <span style="font-weight: var(--font-weight-medium);">Getting Started</span>
+                                    <span style="font-size: var(--font-size-lg); font-weight: bold;">−</span>
+                                </button>
+                                <div style="padding: var(--space-4); background: var(--background-secondary); border-top: 1px solid var(--border-color);">
+                                    <p style="margin: 0; color: var(--text-color);">Install the STAGETEK Design System and start building professional interfaces.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <button style="width: 100%; padding: var(--space-4); border: none; background: var(--background-color); color: var(--text-color); text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                    <span style="font-weight: var(--font-weight-medium);">Components</span>
+                                    <span style="font-size: var(--font-size-lg); font-weight: bold;">+</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organisms Components -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Organisms Components</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">DataTable - Enterprise Grade (Dark Mode Fixed)</div>
+                        <div class="stagetek-datatable-wrapper">
+                            <table class="stagetek-datatable">
+                                <thead>
+                                    <tr>
+                                        <th><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Name</th>
+                                        <th><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>Role</th>
+                                        <th><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>Status</th>
+                                        <th><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>John Doe</strong></td>
+                                        <td>Senior Developer</td>
+                                        <td><span class="stagetek-badge stagetek-badge--success">Active</span></td>
+                                        <td><button class="stagetek-btn stagetek-btn--sm stagetek-btn--outline">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Bob Wilson</strong></td>
+                                        <td>Product Manager</td>
+                                        <td><span class="stagetek-badge stagetek-badge--warning">Away</span></td>
+                                        <td><button class="stagetek-btn stagetek-btn--sm stagetek-btn--outline">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Alice Cooper</strong></td>
+                                        <td>DevOps Engineer</td>
+                                        <td><span class="stagetek-badge stagetek-badge--error">Offline</span></td>
+                                        <td><button class="stagetek-btn stagetek-btn--sm stagetek-btn--outline">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Jane Smith</strong></td>
+                                        <td>UX Designer</td>
+                                        <td><span class="stagetek-badge stagetek-badge--primary">Busy</span></td>
+                                        <td><button class="stagetek-btn stagetek-btn--sm stagetek-btn--outline">Edit</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Header Example</div>
+                        <div style="background: var(--background-color); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: var(--space-4);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="font-weight: bold; color: var(--stagetek-red-primary);">LOGO</div>
+                                <nav style="display: flex; gap: var(--space-4);">
+                                    <a href="#" style="color: var(--text-color); text-decoration: none;">Home</a>
+                                    <a href="#" style="color: var(--text-color); text-decoration: none;">Products</a>
+                                </nav>
+                                <button class="btn btn-primary example-theme-toggle" style="padding: var(--space-2) var(--space-3);">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;">
+                                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Footer Example</div>
+                        <div class="footer-example" style="background: var(--stagetek-red-dark); color: #ffffff; border-radius: var(--border-radius-md); padding: var(--space-6);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+                                <div style="font-weight: bold; color: #ffffff;">STAGETEK</div>
+                                <nav style="display: flex; gap: var(--space-4);">
+                                    <a href="#" style="color: rgba(255,255,255,0.8); text-decoration: none;">Privacy</a>
+                                    <a href="#" style="color: rgba(255,255,255,0.8); text-decoration: none;">Terms</a>
+                                </nav>
+                            </div>
+                            <div style="text-align: center; font-size: var(--font-size-sm); opacity: 0.7; color: #ffffff;">© 2024 STAGETEK. All rights reserved.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atomic Components -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Atomic Components</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">Modal Dialog</div>
+                        <button class="btn btn-primary" onclick="showModal()" aria-label="Open modal dialog">Open Modal</button>
+                        <div id="demo-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;" onclick="if(event.target === this) hideModal();">
+                            <div style="background: var(--background-color); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); padding: var(--space-6); max-width: 400px; margin: var(--space-4);">
+                                <h3 style="margin: 0 0 var(--space-4) 0; color: var(--text-color);">Modal Title</h3>
+                                <p style="margin: 0 0 var(--space-4) 0; color: var(--stagetek-gray);">This is a modal dialog example.</p>
+                                <button class="btn btn-primary" onclick="hideModal()">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Dropdown Select</div>
+                        <div style="position: relative; width: 200px;">
+                            <button class="btn btn-secondary" onclick="toggleDropdown()" aria-label="Select option from dropdown" aria-haspopup="true" aria-expanded="false" style="width: 100%; justify-content: space-between; display: flex; align-items: center;">
+                                Select Option <span>▼</span>
+                            </button>
+                            <div id="demo-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--background-color); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 100;">
+                                <button style="width: 100%; padding: var(--space-3); border: none; background: none; color: var(--text-color); text-align: left; cursor: pointer;" onclick="selectOption('Option 1')">Option 1</button>
+                                <button style="width: 100%; padding: var(--space-3); border: none; background: none; color: var(--text-color); text-align: left; cursor: pointer;" onclick="selectOption('Option 2')">Option 2</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Labels</div>
+                        <label class="stagetek-label stagetek-label--md">Form Label</label>
+                        <label class="stagetek-label stagetek-label--md">Required Field <span class="stagetek-label__required">*</span></label>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Badges - Premium Component Showcase</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 20px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; margin-bottom: 16px;">
+                            <span class="stagetek-badge stagetek-badge--primary stagetek-badge--md">Primary</span>
+                            <span class="stagetek-badge stagetek-badge--secondary stagetek-badge--md">Secondary</span>
+                            <span class="stagetek-badge stagetek-badge--success stagetek-badge--md">Success</span>
+                            <span class="stagetek-badge stagetek-badge--warning stagetek-badge--md">Warning</span>
+                            <span class="stagetek-badge stagetek-badge--error stagetek-badge--md">Error</span>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 20px; background: linear-gradient(135deg, #343a40 0%, #212529 100%); border-radius: 12px;">
+                            <span class="stagetek-badge stagetek-badge--primary stagetek-badge--md">Primary</span>
+                            <span class="stagetek-badge stagetek-badge--secondary stagetek-badge--md">Secondary</span>
+                            <span class="stagetek-badge stagetek-badge--success stagetek-badge--md">Success</span>
+                            <span class="stagetek-badge stagetek-badge--warning stagetek-badge--md">Warning</span>
+                            <span class="stagetek-badge stagetek-badge--error stagetek-badge--md">Error</span>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Loading Spinner</div>
+                        <div style="display: flex; align-items: center; justify-content: center; min-height: 100px; flex: 1;">
+                            <div class="stagetek-spinner stagetek-spinner--md"></div>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Toast Notification</div>
+                        <div class="stagetek-toast stagetek-toast--success">Success message</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Palette -->
+        <section class="section" id="colors">
+            <div class="section-header">
+                <h2 class="section-title">Brand Colors</h2>
+            </div>
+            <div class="section-content">
+                <div class="color-grid">
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: var(--stagetek-red-primary);"></div>
+                        <div class="color-name">Primary Red</div>
+                        <div class="color-value">#e90101</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: var(--stagetek-red-secondary);"></div>
+                        <div class="color-name">Secondary Red</div>
+                        <div class="color-value">#862128</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: var(--stagetek-red-dark);"></div>
+                        <div class="color-name">Dark Red</div>
+                        <div class="color-value">#63141a</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #fbfafb;"></div>
+                        <div class="color-name">White</div>
+                        <div class="color-value">#fbfafb</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #000000;"></div>
+                        <div class="color-name">Black</div>
+                        <div class="color-value">#000000</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: var(--stagetek-gray);"></div>
+                        <div class="color-name">Gray</div>
+                        <div class="color-value">#727272</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography Section -->
+        <section class="section" id="typography">
+            <div class="section-header">
+                <h2 class="section-title">Typography System</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">Brand Fonts</div>
+                        <div style="margin-bottom: var(--space-4);">
+                            <h3 style="font-family: 'Artpast', serif; color: var(--stagetek-red-primary); font-size: var(--font-size-2xl); margin: 0 0 var(--space-2) 0;">Artpast</h3>
+                            <p style="margin: 0; color: var(--stagetek-gray); font-size: var(--font-size-sm);">Headers & Branding</p>
+                        </div>
+                        <div style="margin-bottom: var(--space-4);">
+                            <h3 style="font-family: 'Microgramma Extended Bold', sans-serif; color: var(--stagetek-red-dark); font-size: var(--font-size-xl); margin: 0 0 var(--space-2) 0;">MICROGRAMMA</h3>
+                            <p style="margin: 0; color: var(--stagetek-gray); font-size: var(--font-size-sm);">Interface Elements</p>
+                        </div>
+                        <div>
+                            <h3 style="font-family: 'Proxima Nova', sans-serif; color: var(--stagetek-black); font-size: var(--font-size-lg); margin: 0 0 var(--space-2) 0;" class="font-example">Proxima Nova</h3>
+                            <p style="margin: 0; color: var(--stagetek-gray); font-size: var(--font-size-sm);">Body Text & Content</p>
+                        </div>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Typography Scale</div>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); border-left: 3px solid var(--stagetek-red-primary); background: rgba(233, 1, 1, 0.05);">
+                                <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--stagetek-red-primary);">Heading Large</div>
+                                <div style="font-family: monospace; font-size: var(--font-size-xs); color: var(--stagetek-gray);">1.875rem / 30px</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); border-left: 3px solid var(--stagetek-red-dark); background: rgba(134, 33, 40, 0.05);">
+                                <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--stagetek-red-dark);">Heading Medium</div>
+                                <div style="font-family: monospace; font-size: var(--font-size-xs); color: var(--stagetek-gray);">1.5rem / 24px</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); border-left: 3px solid var(--stagetek-black); background: rgba(0, 0, 0, 0.03);">
+                                <div style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); color: var(--stagetek-black);">Heading Small</div>
+                                <div style="font-family: monospace; font-size: var(--font-size-xs); color: var(--stagetek-gray);">1.25rem / 20px</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); border-left: 3px solid var(--stagetek-black); background: rgba(0, 0, 0, 0.03);">
+                                <div style="font-size: var(--font-size-base); color: var(--stagetek-black);">Body Text</div>
+                                <div style="font-family: monospace; font-size: var(--font-size-xs); color: var(--stagetek-gray);">1rem / 16px</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); border-left: 3px solid var(--stagetek-gray); background: rgba(114, 114, 114, 0.05);">
+                                <div style="font-size: var(--font-size-sm); color: var(--stagetek-gray);">Caption Text</div>
+                                <div style="font-family: monospace; font-size: var(--font-size-xs); color: var(--stagetek-gray);">0.875rem / 14px</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentation Section -->
+        <section class="section" id="documentation">
+            <div class="section-header">
+                <h2 class="section-title">Documentation & Resources</h2>
+            </div>
+            <div class="section-content">
+                <div class="component-grid">
+                    <div class="component-example">
+                        <div class="example-label">Quick Start</div>
+                        <h3 style="margin: 0 0 var(--space-3) 0; color: var(--stagetek-black);" class="doc-title">Installation</h3>
+                        <div style="background: #f3f4f6; padding: var(--space-3); border-radius: var(--border-radius-md); font-family: 'Monaco', monospace; font-size: var(--font-size-sm); color: var(--stagetek-black); margin-bottom: var(--space-3);" class="code-block">npm install @stagetek/design-system</div>
+                        <p style="margin: 0; color: var(--stagetek-gray); font-size: var(--font-size-sm);">Get started with the STAGETEK Design System in your project.</p>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Component Library</div>
+                        <h3 style="margin: 0 0 var(--space-3) 0; color: var(--stagetek-black);" class="doc-title">25+ Components</h3>
+                        <ul style="margin: 0; padding-left: var(--space-4); color: var(--stagetek-gray); font-size: var(--font-size-sm);">
+                            <li>Atoms: Button, Input, Card, Modal, Dropdown</li>
+                            <li>Molecules: FormField, Pagination, Breadcrumb, Tabs, Accordion</li>
+                            <li>Organisms: ColorPalette, DataTable, Header, Footer</li>
+                            <li>Templates: DesignSystemLayout</li>
+                        </ul>
+                    </div>
+                    <div class="component-example">
+                        <div class="example-label">Performance</div>
+                        <h3 style="margin: 0 0 var(--space-3) 0; color: var(--stagetek-black);" class="doc-title">Production Ready</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3);">
+                            <span style="background: var(--stagetek-red-primary); color: white; padding: var(--space-1) var(--space-2); border-radius: var(--border-radius-md); font-size: var(--font-size-xs);">27kb gzipped</span>
+                            <span style="background: var(--stagetek-red-dark); color: white; padding: var(--space-1) var(--space-2); border-radius: var(--border-radius-md); font-size: var(--font-size-xs);">100% TypeScript</span>
+                            <span style="background: var(--stagetek-gray); color: white; padding: var(--space-1) var(--space-2); border-radius: var(--border-radius-md); font-size: var(--font-size-xs);">Tree Shakable</span>
+                        </div>
+                        <p style="margin: 0; color: var(--stagetek-gray); font-size: var(--font-size-sm);">Optimized for modern web applications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top" style="
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        width: 48px;
+        height: 48px;
+        background: var(--stagetek-red-primary);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+        box-shadow: 0 4px 12px rgba(233, 1, 1, 0.3);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    ">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                Built with <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle; margin: 0 4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> following <span class="footer-brand">Protocol Notecraft™</span> by STAGETEK Engineering Team
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+        function toggleMobileMenu() {
+            const navbar = document.getElementById('navbarNav');
+            navbar.classList.toggle('open');
+        }
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.navbar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbar = document.getElementById('navbarNav');
+                navbar.classList.remove('open');
+            });
+        });
+
+        // Professional input interactions
+        document.querySelectorAll('.input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = 'var(--stagetek-red-primary)';
+            });
+
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.style.borderColor = '#d1d5db';
+                }
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.navbar-nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active navigation link on scroll
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Listen for scroll events
+        window.addEventListener('scroll', updateActiveNavLink);
+
+        // Theme Toggle Functionality
+        const toggleBtn = document.getElementById('dark-mode-toggle');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('stagetek-theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        updateToggleIcon(currentTheme);
+
+        function updateToggleIcon(theme) {
+            const svg = toggleBtn.querySelector('svg');
+            const span = toggleBtn.querySelector('span');
+            if (theme === 'dark') {
+                // Sun icon para voltar ao light mode
+                svg.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+                span.textContent = 'Light';
+            } else {
+                // Moon icon para ir ao dark mode
+                svg.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+                span.textContent = 'Dark';
+            }
+
+            // Update example theme toggles too
+            document.querySelectorAll('.example-theme-toggle').forEach(btn => {
+                const moonIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+                const sunIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+                btn.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+            });
+        }
+
+        toggleBtn.addEventListener('click', function() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('stagetek-theme', newTheme);
+            updateToggleIcon(newTheme);
+
+            // Add animation effect
+            this.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 300);
+
+            // Show toast notification
+            showToast(`Switched to ${newTheme} mode`, 'success');
+        });
+
+        // Add interactive button functionality
+        document.querySelectorAll('.btn:not(.card):not(.card-metric)').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Add click effect
+                this.style.transform = 'scale(0.95)';
+                this.style.transition = 'transform 0.1s ease';
+
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+
+                // Show toast notification
+                showToast(`${this.textContent} clicked!`, 'success');
+            });
+        });
+
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--stagetek-red-primary)' : 'var(--stagetek-gray)'};
+                color: white;
+                padding: var(--space-3) var(--space-6);
+                border-radius: var(--border-radius-md);
+                box-shadow: var(--shadow-lg);
+                z-index: 10000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                font-weight: var(--font-weight-medium);
+                font-size: var(--font-size-sm);
+            `;
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+            }, 10);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 2000);
+        }
+
+        // Add ripple animation CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Modal functions
+        function showModal() {
+            console.log('showModal() called');
+            const modal = document.getElementById('demo-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+                console.log('Modal should now be visible');
+            } else {
+                console.error('Modal element with id "demo-modal" not found');
+            }
+        }
+
+        function hideModal() {
+            console.log('hideModal() called');
+            const modal = document.getElementById('demo-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                console.log('Modal should now be hidden');
+            } else {
+                console.error('Modal element with id "demo-modal" not found');
+            }
+        }
+
+        // Dropdown functions
+        function toggleDropdown() {
+            console.log('toggleDropdown() called');
+            const dropdown = document.getElementById('demo-dropdown');
+            if (dropdown) {
+                const currentDisplay = dropdown.style.display;
+                const newDisplay = currentDisplay === 'block' ? 'none' : 'block';
+                dropdown.style.display = newDisplay;
+                console.log('Dropdown display changed from', currentDisplay, 'to', newDisplay);
+            } else {
+                console.error('Dropdown element with id "demo-dropdown" not found');
+            }
+        }
+
+        function selectOption(option) {
+            console.log('selectOption called with:', option);
+            const button = document.querySelector('[onclick="toggleDropdown()"]');
+            // Fix: Get the first text node properly, accounting for the span element
+            if (button && button.childNodes[0] && button.childNodes[0].nodeType === Node.TEXT_NODE) {
+                button.childNodes[0].textContent = option + ' ';
+            } else {
+                // Fallback: update the button text content directly
+                const span = button.querySelector('span');
+                if (span) {
+                    button.textContent = option + ' ';
+                    button.appendChild(span); // Re-add the arrow span
+                } else {
+                    button.textContent = option + ' ▼';
+                }
+            }
+            document.getElementById('demo-dropdown').style.display = 'none';
+        }
+
+        // Add click outside dropdown to close
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('demo-dropdown');
+            const dropdownButton = document.querySelector('[onclick="toggleDropdown()"]');
+
+            if (dropdown && dropdownButton && dropdown.style.display === 'block') {
+                // Check if click is outside dropdown and its button
+                if (!dropdown.contains(event.target) && !dropdownButton.contains(event.target)) {
+                    dropdown.style.display = 'none';
+                    console.log('Dropdown closed by clicking outside');
+                }
+            }
+        });
+
+        // Pagination functionality
+        let currentPage = 2;
+        const totalPages = 10;
+
+        function changePage(page) {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const paginationInfo = document.getElementById('pagination-info');
+
+            // Handle special cases
+            if (page === 'prev') {
+                page = Math.max(1, currentPage - 1);
+            } else if (page === 'next') {
+                page = Math.min(totalPages, currentPage + 1);
+            }
+
+            // Validate page number
+            if (page < 1 || page > totalPages || page === currentPage) {
+                return;
+            }
+
+            currentPage = page;
+
+            // Update page info
+            paginationInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+
+            // Update button states
+            updatePaginationButtons();
+
+            // Show feedback toast
+            showToast(`Navigated to page ${currentPage}`, 'success');
+
+            // Add visual feedback
+            const activeBtn = document.querySelector('.pagination-btn.active');
+            if (activeBtn) {
+                activeBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    activeBtn.style.transform = '';
+                }, 150);
+            }
+        }
+
+        function updatePaginationButtons() {
+            const buttons = document.querySelectorAll('.pagination-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            // Remove all active states
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Set active state for current page
+            buttons.forEach(btn => {
+                if (btn.textContent === currentPage.toString()) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update prev/next button states
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+
+            // Update button accessibility
+            prevBtn.setAttribute('aria-disabled', currentPage === 1);
+            nextBtn.setAttribute('aria-disabled', currentPage === totalPages);
+        }
+
+        // Initialize pagination state
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePaginationButtons();
+        });
+
+        console.log('STAGETEK Design System loaded - Corporate Version with Enhanced Navigation & Interactive Features');
+        // ========================================
+        // UX IMPROVEMENTS - Priority 1
+        // ========================================
+
+        // 1. COPY TO CLIPBOARD for colors and code blocks
+        function copyToClipboard(text, element) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalBorder = element.style.border;
+                element.style.border = '2px solid var(--stagetek-red-primary)';
+
+                showToast(`Copied: ${text}`, 'success');
+
+                setTimeout(() => {
+                    element.style.border = originalBorder;
+                }, 300);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                showToast('Failed to copy', 'error');
+            });
+        }
+
+        // Apply to color swatches
+        document.querySelectorAll('.color-item').forEach(item => {
+            const colorValue = item.querySelector('.color-value')?.textContent;
+            const swatch = item.querySelector('.color-swatch');
+
+            if (colorValue && swatch) {
+                item.style.cursor = 'pointer';
+                item.style.transition = 'transform 0.2s ease';
+                item.setAttribute('title', `Click to copy ${colorValue}`);
+
+                item.addEventListener('click', () => {
+                    copyToClipboard(colorValue, swatch);
+                });
+
+                item.addEventListener('mouseenter', () => {
+                    item.style.transform = 'translateY(-2px)';
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'translateY(0)';
+                });
+            }
+        });
+
+        // Apply to code blocks
+        document.querySelectorAll('.code-block').forEach(codeBlock => {
+            codeBlock.style.cursor = 'pointer';
+            codeBlock.style.position = 'relative';
+            codeBlock.setAttribute('title', 'Click to copy code');
+
+            codeBlock.addEventListener('click', function() {
+                const code = this.textContent.trim();
+                copyToClipboard(code, this);
+            });
+        });
+
+        // 2. BACK TO TOP BUTTON
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.visibility = 'visible';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.visibility = 'hidden';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        backToTopBtn.addEventListener('mouseenter', () => {
+            backToTopBtn.style.transform = 'scale(1.1)';
+        });
+
+        backToTopBtn.addEventListener('mouseleave', () => {
+            backToTopBtn.style.transform = 'scale(1)';
+        });
+
+        // 3. FORM VALIDATION with real-time feedback
+        document.querySelectorAll('input[type="email"], input[placeholder*="email" i]').forEach(input => {
+            const validateEmail = (email) => {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            };
+
+            // Ensure parent has relative positioning
+            if (input.parentElement) {
+                input.parentElement.style.position = 'relative';
+            }
+
+            input.addEventListener('input', function() {
+                const isValid = validateEmail(this.value);
+
+                // Remove previous states
+                this.style.borderColor = '';
+                this.style.paddingRight = '';
+
+                // Find or create validation icon container
+                let iconContainer = this.parentElement.querySelector('.validation-icon');
+                if (!iconContainer) {
+                    iconContainer = document.createElement('div');
+                    iconContainer.className = 'validation-icon';
+                    iconContainer.style.cssText = `
+                        position: absolute;
+                        right: 12px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        pointer-events: none;
+                        z-index: 10;
+                    `;
+                    this.parentElement.appendChild(iconContainer);
+                }
+
+                if (this.value.length > 0) {
+                    if (isValid) {
+                        this.style.borderColor = '#10b981';
+                        iconContainer.innerHTML = `
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5"/>
+                            </svg>
+                        `;
+                    } else {
+                        this.style.borderColor = '#ef4444';
+                        iconContainer.innerHTML = `
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                                <line x1="9" y1="9" x2="15" y2="15"/>
+                            </svg>
+                        `;
+                    }
+                    this.style.paddingRight = '40px';
+                } else {
+                    iconContainer.innerHTML = '';
+                }
+            });
+        });
+
+        // 4. KEYBOARD NAVIGATION enhancements
+        document.addEventListener('keydown', (e) => {
+            // Alt + T = Toggle theme
+            if (e.altKey && e.key === 't') {
+                e.preventDefault();
+                document.getElementById('dark-mode-toggle').click();
+                showToast('Theme toggled (Alt+T)', 'success');
+            }
+
+            // Alt + S = Focus search input
+            if (e.altKey && e.key === 's') {
+                e.preventDefault();
+                const searchInput = document.querySelector('input[type="text"]');
+                if (searchInput) {
+                    searchInput.focus();
+                    searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast('Search focused (Alt+S)', 'success');
+                }
+            }
+
+            // Escape = Close modals/dropdowns
+            if (e.key === 'Escape') {
+                hideModal();
+                const dropdown = document.getElementById('demo-dropdown');
+                if (dropdown) dropdown.style.display = 'none';
+
+                // Remove focus from current element
+                if (document.activeElement) {
+                    document.activeElement.blur();
+                }
+            }
+
+            // Alt + H = Scroll to top (alternative to back to top button)
+            if (e.altKey && e.key === 'h') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast('Scrolled to top (Alt+H)', 'success');
+            }
+        });
+
+        // Add keyboard shortcuts helper on first visit
+        setTimeout(() => {
+            const hasSeenShortcuts = localStorage.getItem('stagetek-shortcuts-seen');
+            if (!hasSeenShortcuts) {
+                showToast('💡 Tip: Use Alt+T (theme), Alt+S (search), Alt+H (top)', 'success', 5000);
+                localStorage.setItem('stagetek-shortcuts-seen', 'true');
+            }
+        }, 2000);
+
+        // Enhance showToast to support custom duration
+        const originalShowToast = window.showToast;
+        window.showToast = function(message, type = 'success', duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = 'stagetek-toast';
+
+            const bgColor = type === 'success' ? 'var(--stagetek-red-primary)' :
+                           type === 'error' ? '#ef4444' : 'var(--stagetek-gray)';
+
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${bgColor};
+                color: white;
+                padding: var(--space-3) var(--space-6);
+                border-radius: var(--border-radius-md);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                z-index: 10000;
+                transform: translateX(400px);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                font-weight: var(--font-weight-medium);
+                font-size: var(--font-size-sm);
+                max-width: 400px;
+            `;
+
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+            }, 10);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateX(400px)';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        };
+
+        console.log('🚀 STAGETEK UX Improvements Active');
+        console.log('📋 Keyboard Shortcuts:');
+        console.log('  • Alt+T - Toggle theme');
+        console.log('  • Alt+S - Focus search');
+        console.log('  • Alt+H - Scroll to top');
+        console.log('  • Esc   - Close modals');
+
+    </script>
+</body>
+</html>

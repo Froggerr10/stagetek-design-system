@@ -1,0 +1,14 @@
+.stagetek-search-bar {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.stagetek-search-bar__input {
+  flex: 1;
+}
+
+.stagetek-search-bar__button {
+  padding: var(--space-3);
+  min-width: auto;
+}

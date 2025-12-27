@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAGETEK Design System - Interactive Showcase</title>
+    <style>
+        /* Import design tokens and animations */
+        @import url('src/styles/tokens.css');
+        @import url('src/styles/animations.css');
+
+        body {
+            font-family: 'Proxima Nova', Arial, sans-serif;
+            margin: 0;
+            padding: var(--space-8);
+            background: linear-gradient(135deg, var(--stagetek-white) 0%, rgba(233, 1, 1, 0.03) 100%);
+            color: var(--stagetek-black);
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: var(--space-16);
+            padding: var(--space-12);
+            background: var(--stagetek-white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .showcase-title {
+            font-size: var(--font-size-6xl);
+            color: var(--stagetek-red-primary);
+            margin: 0;
+            font-weight: var(--font-weight-black);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .showcase-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--stagetek-gray);
+            margin: var(--space-4) 0 0 0;
+        }
+
+        .component-section {
+            margin-bottom: var(--space-16);
+            background: var(--stagetek-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-base);
+        }
+
+        .component-title {
+            font-size: var(--font-size-2xl);
+            color: var(--stagetek-red-dark);
+            margin: 0 0 var(--space-6) 0;
+            font-weight: var(--font-weight-bold);
+            border-left: 4px solid var(--stagetek-red-primary);
+            padding-left: var(--space-4);
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-6);
+        }
+
+        .component-example {
+            padding: var(--space-6);
+            background: rgba(251, 250, 251, 0.5);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(233, 1, 1, 0.1);
+        }
+
+        .example-label {
+            font-size: var(--font-size-sm);
+            color: var(--stagetek-gray);
+            margin-bottom: var(--space-3);
+            font-weight: var(--font-weight-medium);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-3) var(--space-6);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            margin: var(--space-2);
+        }
+
+        .btn-primary {
+            background-color: var(--stagetek-red-primary);
+            color: var(--stagetek-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--stagetek-red-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--stagetek-red-primary);
+            border: 2px solid var(--stagetek-red-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--stagetek-red-primary);
+            color: var(--stagetek-white);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--stagetek-red-primary);
+        }
+
+        .btn-ghost:hover {
+            background-color: rgba(233, 1, 1, 0.1);
+        }
+
+        /* Input Styles */
+        .input {
+            width: 100%;
+            padding: var(--space-3);
+            border: 2px solid var(--stagetek-gray);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-family: inherit;
+            background-color: var(--stagetek-white);
+            color: var(--stagetek-black);
+            transition: all var(--transition-base);
+            margin-bottom: var(--space-4);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--stagetek-red-primary);
+            box-shadow: 0 0 0 3px rgba(233, 1, 1, 0.1);
+        }
+
+        .input-error {
+            border-color: var(--stagetek-error);
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--stagetek-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            transition: all var(--transition-base);
+            margin: var(--space-4);
+        }
+
+        .card-default {
+            box-shadow: var(--shadow-base);
+        }
+
+        .card-default:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-metric {
+            background: var(--stagetek-red-dark);
+            color: var(--stagetek-white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-metric::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: var(--stagetek-red-primary);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+            opacity: 0.3;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-4);
+            margin-top: var(--space-8);
+        }
+
+        .stat-card {
+            background: var(--stagetek-red-dark);
+            color: var(--stagetek-white);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--stagetek-red-primary);
+            border-radius: 50%;
+            transform: translate(20px, -20px);
+            opacity: 0.4;
+        }
+
+        .stat-value {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-black);
+            margin: 0;
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            margin: var(--space-2) 0 0 0;
+            opacity: 0.9;
+        }
+
+        /* Cyber Footer Styles */
+        .cyber-footer {
+            margin-top: var(--space-24);
+            padding: var(--space-12);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(10, 10, 15, 0.9) 100%);
+            backdrop-filter: blur(16px) saturate(180%);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(233, 1, 1, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--stagetek-red-primary) 50%, transparent 100%);
+            animation: cyber-scan 3s infinite;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-6);
+        }
+
+        .footer-brand {
+            text-align: center;
+        }
+
+        .holographic-text {
+            background: linear-gradient(45deg, #ff0040, #00d4ff, #b028ff, #ff0040);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: holographic-shift 4s ease-in-out infinite;
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-lg);
+        }
+
+        .cyber-divider {
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, var(--stagetek-red-primary), transparent);
+            margin: var(--space-3) auto;
+            position: relative;
+        }
+
+        .cyber-divider::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 3px;
+            background: var(--stagetek-red-primary);
+            box-shadow: 0 0 8px var(--stagetek-red-primary);
+        }
+
+        .neon-accent {
+            color: var(--stagetek-red-primary);
+            font-weight: var(--font-weight-bold);
+            text-shadow: 0 0 10px rgba(233, 1, 1, 0.5);
+            font-size: var(--font-size-xl);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-tech {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tech-badge {
+            background: rgba(233, 1, 1, 0.1);
+            border: 1px solid rgba(233, 1, 1, 0.3);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            color: var(--stagetek-red-primary);
+            font-weight: var(--font-weight-medium);
+            backdrop-filter: blur(8px);
+            transition: all var(--transition-fast);
+        }
+
+        .tech-badge:hover {
+            background: rgba(233, 1, 1, 0.2);
+            border-color: var(--stagetek-red-primary);
+            box-shadow: 0 0 12px rgba(233, 1, 1, 0.4);
+            transform: scale(1.05);
+        }
+
+        .cyber-scan-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--stagetek-red-primary) 20%, var(--stagetek-red-primary) 80%, transparent 100%);
+            opacity: 0.6;
+        }
+
+        @keyframes cyber-scan {
+            0%, 100% { transform: translateX(-100%); opacity: 0; }
+            50% { transform: translateX(100%); opacity: 1; }
+        }
+
+        @keyframes holographic-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @media (max-width: 768px) {
+            .showcase-title { font-size: var(--font-size-4xl); }
+            .component-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .footer-tech { gap: var(--space-2); }
+            .holographic-text { font-size: var(--font-size-base); }
+            .neon-accent { font-size: var(--font-size-lg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="showcase-header glass-cyber animate-float">
+        <h1 class="showcase-title text-holographic">STAGETEK Design System</h1>
+        <p class="showcase-subtitle">Protocol Notecraft™ Compliant Component Library</p>
+        <div class="loading-quantum delay-200">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Component Status -->
+    <div class="component-section">
+        <h2 class="component-title">📊 Sprint 1 Progress</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Components Ready</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">TypeScript Coverage</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">≤20</div>
+                <div class="stat-label">Lines Per Atom</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">v2.0.0</div>
+                <div class="stat-label">Current Version</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buttons Section -->
+    <div class="component-section">
+        <h2 class="component-title">🔘 Button Component</h2>
+        <div class="component-grid">
+            <div class="component-example glass-neon">
+                <div class="example-label">Primary Button</div>
+                <button class="btn btn-primary micro-hover-lift micro-click-bounce animate-glow" onclick="showCyberAlert('Primary clicked!')">Primary Action</button>
+            </div>
+            <div class="component-example glass-neon delay-100">
+                <div class="example-label">Outline Button</div>
+                <button class="btn btn-outline micro-hover-glow micro-click-bounce" onclick="showCyberAlert('Outline clicked!')">Secondary Action</button>
+            </div>
+            <div class="component-example glass-neon delay-200">
+                <div class="example-label">Ghost Button</div>
+                <button class="btn btn-ghost micro-hover-scale micro-click-bounce" onclick="showCyberAlert('Ghost clicked!')">Subtle Action</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inputs Section -->
+    <div class="component-section">
+        <h2 class="component-title">📝 Input Component</h2>
+        <div class="component-grid">
+            <div class="component-example">
+                <div class="example-label">Text Input</div>
+                <input type="text" class="input" placeholder="Enter your name..." />
+            </div>
+            <div class="component-example">
+                <div class="example-label">Email Input</div>
+                <input type="email" class="input" placeholder="user@stagetek.com" />
+            </div>
+            <div class="component-example">
+                <div class="example-label">Error State</div>
+                <input type="text" class="input input-error" placeholder="Invalid input" value="error@example" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="component-section">
+        <h2 class="component-title">🃏 Card Component</h2>
+        <div class="component-grid">
+            <div class="component-example">
+                <div class="example-label">Default Card</div>
+                <div class="card card-default">
+                    <h3>Standard Card</h3>
+                    <p>This is a default card with hover effects and clean styling.</p>
+                </div>
+            </div>
+            <div class="component-example">
+                <div class="example-label">Metric Card</div>
+                <div class="card card-metric">
+                    <h3>87%</h3>
+                    <p>System Performance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design Tokens Preview -->
+    <div class="component-section">
+        <h2 class="component-title">🎨 Design Tokens</h2>
+        <div class="component-grid">
+            <div class="component-example">
+                <div class="example-label">Primary Colors</div>
+                <div style="display: flex; gap: var(--space-4);">
+                    <div style="width: 50px; height: 50px; background: var(--stagetek-red-primary); border-radius: var(--radius-md);"></div>
+                    <div style="width: 50px; height: 50px; background: var(--stagetek-red-medium); border-radius: var(--radius-md);"></div>
+                    <div style="width: 50px; height: 50px; background: var(--stagetek-red-dark); border-radius: var(--radius-md);"></div>
+                </div>
+            </div>
+            <div class="component-example">
+                <div class="example-label">Typography</div>
+                <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-black); color: var(--stagetek-red-primary);">
+                    STAGETEK
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="cyber-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="holographic-text">Built with ❤️ following Protocol Notecraft™</span>
+                <div class="cyber-divider"></div>
+                <span class="neon-accent">STAGETEK Engineering Team</span>
+            </div>
+            <div class="footer-tech">
+                <span class="tech-badge">v2.0.0</span>
+                <span class="tech-badge">React 18+</span>
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">Glassmorphism</span>
+            </div>
+        </div>
+        <div class="cyber-scan-line"></div>
+    </footer>
+
+    <script>
+        // Add some interactivity
+        document.querySelectorAll('.card-default').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Form validation example
+        document.querySelectorAll('.input').forEach(input => {
+            input.addEventListener('blur', (e) => {
+                if (e.target.value && e.target.type === 'email' && !e.target.value.includes('@')) {
+                    e.target.classList.add('input-error');
+                } else {
+                    e.target.classList.remove('input-error');
+                }
+            });
+        });
+
+        console.log('🚀 STAGETEK Design System loaded successfully!');
+
+        // Cyber Alert System
+        function showCyberAlert(message) {
+            // Create cyber notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(26, 26, 46, 0.95);
+                backdrop-filter: blur(16px);
+                border: 1px solid var(--stagetek-red-primary);
+                border-radius: 8px;
+                padding: 16px 20px;
+                color: var(--stagetek-red-primary);
+                font-weight: 500;
+                z-index: 9999;
+                transform: translateX(100%);
+                transition: all 0.3s var(--ease-cyber);
+                box-shadow: 0 0 20px rgba(233, 1, 1, 0.3);
+                min-width: 200px;
+            `;
+
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div class="loading-cyber" style="width: 20px; height: 20px; border-width: 2px;"></div>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+
+            // Animate out
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 2000);
+        }
+
+        // Enhanced Card Interactions
+        document.querySelectorAll('.card-default').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px) scale(1.02)';
+                card.style.boxShadow = '0 10px 30px rgba(233, 1, 1, 0.3)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+            });
+
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Cyber Loading States
+        document.querySelectorAll('.input').forEach(input => {
+            let timeoutId;
+
+            input.addEventListener('input', (e) => {
+                clearTimeout(timeoutId);
+
+                // Add processing state
+                input.style.borderColor = 'var(--neon-blue)';
+                input.style.boxShadow = '0 0 15px rgba(0, 212, 255, 0.3)';
+
+                timeoutId = setTimeout(() => {
+                    // Validation complete
+                    if (e.target.value && e.target.type === 'email' && !e.target.value.includes('@')) {
+                        input.style.borderColor = 'var(--stagetek-error)';
+                        input.style.boxShadow = '0 0 15px rgba(233, 1, 1, 0.4)';
+                    } else {
+                        input.style.borderColor = 'var(--neon-green)';
+                        input.style.boxShadow = '0 0 15px rgba(0, 255, 136, 0.3)';
+
+                        // Reset after success
+                        setTimeout(() => {
+                            input.style.borderColor = '';
+                            input.style.boxShadow = '';
+                        }, 1500);
+                    }
+                }, 500);
+            });
+        });
+
+        // Parallax Effect for Header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.showcase-header');
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Typing Effect for Loading Text
+        function typeText(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, speed);
+        }
+
+        // Initialize typing effect on page load
+        setTimeout(() => {
+            const subtitle = document.querySelector('.showcase-subtitle');
+            if (subtitle) {
+                typeText(subtitle, 'Protocol Notecraft™ Compliant Component Library', 30);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

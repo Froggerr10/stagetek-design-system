@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Example landing page using STAGETEK Design System">
+    <title>STAGETEK Solutions - Example Landing Page</title>
+
+    <!-- STAGETEK Design System -->
+    <link rel="stylesheet" href="stagetek-design-system.css">
+
+    <!-- Custom Page Styles (minimal overrides) -->
+    <style>
+        /* Page-specific custom styles */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(233, 1, 1, 0.05) 0%, transparent 50%);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(233, 1, 1, 0.1) 0%, rgba(134, 33, 40, 0.05) 100%);
+            border: 2px solid rgba(233, 1, 1, 0.2);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            font-size: var(--font-size-4xl);
+            transition: all var(--transition-normal);
+        }
+
+        .feature-icon svg {
+            stroke: var(--stagetek-red-primary);
+        }
+
+        .feature-icon:hover {
+            background: linear-gradient(135deg, rgba(233, 1, 1, 0.15) 0%, rgba(134, 33, 40, 0.1) 100%);
+            border-color: var(--stagetek-red-primary);
+            transform: translateY(-4px);
+        }
+
+        [data-theme="dark"] .feature-icon {
+            background: linear-gradient(135deg, rgba(233, 1, 1, 0.15) 0%, rgba(134, 33, 40, 0.1) 100%);
+            border-color: rgba(233, 1, 1, 0.3);
+        }
+
+        .cta-section {
+            background: var(--stagetek-red-dark);
+            color: var(--stagetek-white);
+            text-align: center;
+            padding: var(--space-16) 0;
+        }
+
+        .footer {
+            background: var(--background-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: var(--space-8) 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="#" class="navbar-brand" style="display: flex; align-items: center; gap: var(--space-3);">
+                    <img src="./public/assets/logos/SVG/STAGETEK_logo-11.svg"
+                         alt="STAGETEK"
+                         class="stagetek-logo"
+                         style="height: 32px; width: auto;"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span style="display: none;">STAGETEK</span>
+                </a>
+                <div style="display: flex; align-items: center; gap: var(--space-6);">
+                    <ul class="navbar-nav">
+                        <li><a href="#home" class="active">Início</a></li>
+                        <li><a href="#features">Recursos</a></li>
+                        <li><a href="#pricing">Planos</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                    <button id="dark-mode-toggle" class="btn btn-outline"
+                            style="display: flex; align-items: center; gap: var(--space-2);"
+                            aria-label="Toggle dark mode">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <span>Dark</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <style>
+        /* Logo adapts to theme - preto no light, branco no dark */
+        .stagetek-logo {
+            filter: brightness(0) saturate(100%);
+        }
+        [data-theme="dark"] .stagetek-logo {
+            filter: brightness(0) saturate(100%) invert(1);
+        }
+    </style>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="grid-2" style="align-items: center;">
+                <div>
+                    <h1 class="heading-1">Equipamentos Profissionais para Shows</h1>
+                    <p class="body-large" style="margin: var(--space-6) 0; color: var(--stagetek-gray);">
+                        Soluções completas em áudio, iluminação e estruturas para eventos.
+                        Tecnologia de ponta confiada pelos maiores eventos do Brasil.
+                    </p>
+                    <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+                        <button class="btn btn-primary">Solicitar Orçamento</button>
+                        <button class="btn btn-outline">Falar com Especialista</button>
+                    </div>
+                    <p class="caption" style="margin-top: var(--space-4);">
+                        Atendimento personalizado • Entrega em todo Brasil
+                    </p>
+                </div>
+                <div class="card" style="text-align: center; padding: var(--space-8);">
+                    <div style="margin-bottom: var(--space-4); display: flex; justify-content: center;">
+                        <div style="width: 80px; height: 80px; background: var(--stagetek-red-primary); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="heading-3" style="margin-bottom: var(--space-4);">Pronto para Começar?</h3>
+                    <form>
+                        <input type="email" class="input" placeholder="Digite seu e-mail" style="margin-bottom: var(--space-4);">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Solicitar Contato
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container mt-8">
+        <div class="grid-4">
+            <div class="card card-metric">
+                <div style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-2);">
+                    500+
+                </div>
+                <div style="font-size: var(--font-size-base);">
+                    Eventos Realizados
+                </div>
+            </div>
+
+            <div class="card card-metric">
+                <div style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-2);">
+                    99.9%
+                </div>
+                <div style="font-size: var(--font-size-base);">
+                    Taxa de Sucesso
+                </div>
+            </div>
+
+            <div class="card card-metric">
+                <div style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-2);">
+                    24/7
+                </div>
+                <div style="font-size: var(--font-size-base);">
+                    Suporte Técnico
+                </div>
+            </div>
+
+            <div class="card card-metric">
+                <div style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-2);">
+                    15+
+                </div>
+                <div style="font-size: var(--font-size-base);">
+                    Anos de Experiência
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container mt-8">
+        <div class="text-center mb-8">
+            <h2 class="heading-2">Nossos Diferenciais</h2>
+            <p class="body-large" style="color: var(--stagetek-gray); margin-top: var(--space-4);">
+                Tudo que você precisa para realizar eventos de sucesso
+            </p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card text-center hover-lift">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                </div>
+                <h3 class="heading-4">Entrega Rápida</h3>
+                <p class="body-base" style="color: var(--stagetek-gray); margin-top: var(--space-3);">
+                    Logística ágil e eficiente com equipamentos prontos para uso em todo território nacional.
+                </p>
+            </div>
+
+            <div class="card text-center hover-lift">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h3 class="heading-4">Segurança Total</h3>
+                <p class="body-base" style="color: var(--stagetek-gray); margin-top: var(--space-3);">
+                    Equipamentos certificados e equipe especializada garantindo máxima segurança em todos os eventos.
+                </p>
+            </div>
+
+            <div class="card text-center hover-lift">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </div>
+                <h3 class="heading-4">Alta Performance</h3>
+                <p class="body-base" style="color: var(--stagetek-gray); margin-top: var(--space-3);">
+                    Equipamentos de última geração com 99.9% de confiabilidade em todos os eventos realizados.
+                </p>
+            </div>
+
+            <div class="card text-center hover-lift">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <h3 class="heading-4">Monitoramento em Tempo Real</h3>
+                <p class="body-base" style="color: var(--stagetek-gray); margin-top: var(--space-3);">
+                    Acompanhamento técnico durante todo o evento com equipe especializada e monitoramento remoto.
+                </p>
+            </div>
+
+            <div class="card text-center hover-lift">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                    </svg>
+                </div>
+                <h3 class="heading-4">Soluções Integradas</h3>
+                <p class="body-base" style="color: var(--stagetek-gray); margin-top: var(--space-3);">
+                    Pacotes completos de áudio, iluminação e estrutura perfeitamente integrados para seu evento.
+                </p>
+            </div>
+
+            <div class="card text-center hover-lift">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="heading-4">Suporte 24/7</h3>
+                <p class="body-base" style="color: var(--stagetek-gray); margin-top: var(--space-3);">
+                    Equipe técnica disponível 24 horas por dia via telefone, WhatsApp e atendimento presencial.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="container mt-8">
+        <div class="text-center mb-8">
+            <h2 class="heading-2">Nossos Planos</h2>
+            <p class="body-large" style="color: var(--stagetek-gray); margin-top: var(--space-4);">
+                Escolha o plano ideal para o seu evento
+            </p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3 class="heading-4">Básico</h3>
+                <div style="margin: var(--space-6) 0;">
+                    <span style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold); color: var(--stagetek-red-primary);">
+                        R$ 2.500
+                    </span>
+                    <span class="body-base" style="color: var(--stagetek-gray);">/dia</span>
+                </div>
+                <ul style="list-style: none; padding: 0; margin-bottom: var(--space-6);">
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Sistema de som básico</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Iluminação padrão</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Suporte técnico remoto</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Até 200 pessoas</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;">Solicitar Orçamento</button>
+            </div>
+
+            <div class="card" style="border: 2px solid var(--stagetek-red-primary);">
+                <div style="background: var(--stagetek-red-primary); color: white; padding: var(--space-2); text-align: center; margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) var(--space-4); font-weight: bold; font-size: var(--font-size-sm);">
+                    MAIS POPULAR
+                </div>
+                <h3 class="heading-4">Profissional</h3>
+                <div style="margin: var(--space-6) 0;">
+                    <span style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold); color: var(--stagetek-red-primary);">
+                        R$ 7.500
+                    </span>
+                    <span class="body-base" style="color: var(--stagetek-gray);">/dia</span>
+                </div>
+                <ul style="list-style: none; padding: 0; margin-bottom: var(--space-6);">
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Line Array profissional</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Moving heads LED</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Suporte técnico presencial</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Painel de LED 4K</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Até 1.000 pessoas</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;">Solicitar Orçamento</button>
+            </div>
+
+            <div class="card">
+                <h3 class="heading-4">Enterprise</h3>
+                <div style="margin: var(--space-6) 0;">
+                    <span style="font-size: var(--font-size-5xl); font-weight: var(--font-weight-bold); color: var(--stagetek-red-primary);">
+                        Personalizado
+                    </span>
+                </div>
+                <ul style="list-style: none; padding: 0; margin-bottom: var(--space-6);">
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Equipamento ilimitado</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Estrutura completa</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Equipe técnica 24/7</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Projeto customizado</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ Gerente de conta dedicado</li>
+                    <li class="body-base" style="padding: var(--space-2) 0;">✓ SLA garantido</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;">Falar com Vendas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section mt-8">
+        <div class="container">
+            <h2 class="heading-2" style="color: var(--stagetek-white);">Pronto para Começar?</h2>
+            <p class="body-large" style="margin: var(--space-4) 0 var(--space-8); opacity: 0.9;">
+                Junte-se aos milhares de eventos já realizados com equipamentos STAGETEK
+            </p>
+            <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary" style="background: white; color: var(--stagetek-red-dark); border-color: white;">
+                    Solicitar Orçamento
+                </button>
+                <button class="btn btn-outline" style="border-color: white; color: white;">
+                    Falar com Especialista
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid-4" style="margin-bottom: var(--space-8);">
+                <div>
+                    <h4 class="heading-6" style="margin-bottom: var(--space-4);">Equipamentos</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Áudio</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Iluminação</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Vídeo</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Estruturas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="heading-6" style="margin-bottom: var(--space-4);">Empresa</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Sobre Nós</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Blog</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Carreiras</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="heading-6" style="margin-bottom: var(--space-4);">Recursos</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Documentação</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Catálogo</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Suporte</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="heading-6" style="margin-bottom: var(--space-4);">Legal</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Privacidade</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Termos de Uso</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Segurança</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="body-small" style="color: var(--text-color); text-decoration: none;">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-color); padding-top: var(--space-6); text-align: center;">
+                <p class="body-small" style="color: var(--stagetek-gray);">
+                    Built with <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle; margin: 0 4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> following <span style="color: var(--stagetek-red-primary); font-weight: var(--font-weight-medium);">Protocol Notecraft™</span> by STAGETEK Engineering Team
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dark Mode Script -->
+    <script>
+        (function() {
+            const toggleBtn = document.getElementById('dark-mode-toggle');
+            const html = document.documentElement;
+            const savedTheme = localStorage.getItem('stagetek-theme') || 'light';
+
+            html.setAttribute('data-theme', savedTheme);
+            updateToggleIcon(savedTheme);
+
+            function updateToggleIcon(theme) {
+                const svg = toggleBtn.querySelector('svg');
+                const span = toggleBtn.querySelector('span');
+                if (theme === 'dark') {
+                    // Sun icon para voltar ao light mode
+                    svg.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+                    span.textContent = 'Light';
+                } else {
+                    // Moon icon para ir ao dark mode
+                    svg.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+                    span.textContent = 'Dark';
+                }
+            }
+
+            toggleBtn.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('stagetek-theme', newTheme);
+                updateToggleIcon(newTheme);
+            });
+        })();
+    </script>
+
+    <!-- Smooth Scroll -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

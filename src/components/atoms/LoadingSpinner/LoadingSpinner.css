@@ -1,0 +1,15 @@
+.stagetek-spinner {
+  border: 2px solid #f3f3f3;
+  border-radius: 50%;
+  border-top-color: var(--stagetek-red-primary);
+  animation: stagetek-spin 1s linear infinite;
+}
+
+.stagetek-spinner--sm { width: 1rem; height: 1rem; }
+.stagetek-spinner--md { width: 1.5rem; height: 1.5rem; }
+.stagetek-spinner--lg { width: 2rem; height: 2rem; }
+
+@keyframes stagetek-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

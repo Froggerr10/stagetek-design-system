@@ -1,0 +1,19 @@
+@import './tokens.css';
+
+/* Global reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Proxima Nova', 'Arial', sans-serif;
+  color: var(--stagetek-black);
+  background-color: var(--stagetek-white);
+  margin: 0;
+  padding: 0;
+}
+
+/* Import component styles */
+@import '../components/atoms/Button/Button.module.css';
+@import '../components/atoms/Input/Input.module.css';
+@import '../components/atoms/Card/Card.module.css';

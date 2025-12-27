@@ -1,0 +1,38 @@
+.stagetek-color-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  cursor: default;
+  transition: all var(--transition-base);
+}
+
+.stagetek-color-swatch.copyable {
+  cursor: pointer;
+}
+
+.stagetek-color-swatch.copyable:hover {
+  transform: translateY(-2px);
+}
+
+.stagetek-color-swatch__color {
+  width: 100%;
+  height: 80px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.stagetek-color-swatch__info {
+  text-align: center;
+}
+
+.stagetek-color-swatch__name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--stagetek-black);
+}
+
+.stagetek-color-swatch__value {
+  font-size: var(--font-size-xs);
+  color: var(--stagetek-gray);
+  font-family: monospace;
+}

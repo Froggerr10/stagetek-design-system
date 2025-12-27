@@ -1,0 +1,95 @@
+.stagetek-dropdown {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.stagetek-dropdown__trigger {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-md);
+  background: var(--stagetek-white);
+  color: var(--stagetek-black);
+  font-size: var(--font-size-base);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.stagetek-dropdown__trigger:hover {
+  border-color: var(--stagetek-red-primary);
+}
+
+.stagetek-dropdown__trigger:focus {
+  outline: none;
+  border-color: var(--stagetek-red-primary);
+  box-shadow: 0 0 0 3px rgba(233, 1, 1, 0.1);
+}
+
+.stagetek-dropdown__trigger.open {
+  border-color: var(--stagetek-red-primary);
+}
+
+.stagetek-dropdown__arrow {
+  transition: transform var(--transition-base);
+  font-size: var(--font-size-xs);
+  color: var(--stagetek-gray);
+}
+
+.stagetek-dropdown__trigger.open .stagetek-dropdown__arrow {
+  transform: rotate(180deg);
+}
+
+.stagetek-dropdown__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--stagetek-white);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  animation: stagetek-dropdown-fade-in 0.2s ease;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.stagetek-dropdown__option {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  background: none;
+  color: var(--stagetek-black);
+  font-size: var(--font-size-base);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.stagetek-dropdown__option:hover {
+  background: rgba(233, 1, 1, 0.05);
+}
+
+.stagetek-dropdown__option.selected {
+  background: rgba(233, 1, 1, 0.1);
+  color: var(--stagetek-red-primary);
+}
+
+.stagetek-dropdown__option.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stagetek-dropdown.disabled .stagetek-dropdown__trigger {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes stagetek-dropdown-fade-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

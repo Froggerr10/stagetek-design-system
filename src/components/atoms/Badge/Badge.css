@@ -1,0 +1,19 @@
+.stagetek-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--border-radius-full);
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.stagetek-badge--sm { font-size: var(--font-size-xs); padding: var(--space-05) var(--space-1); }
+.stagetek-badge--md { font-size: var(--font-size-sm); }
+.stagetek-badge--lg { font-size: var(--font-size-base); padding: var(--space-15) var(--space-3); }
+
+.stagetek-badge--primary { background: var(--stagetek-red-primary); color: var(--stagetek-white); }
+.stagetek-badge--secondary { background: var(--stagetek-red-secondary); color: var(--stagetek-white); }
+.stagetek-badge--success { background: #10b981; color: var(--stagetek-white); }
+.stagetek-badge--warning { background: #f59e0b; color: var(--stagetek-white); }
+.stagetek-badge--error { background: #ef4444; color: var(--stagetek-white); }

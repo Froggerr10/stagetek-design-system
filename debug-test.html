@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test - Modal and Dropdown</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .btn { padding: 10px 20px; border: none; background: #e90101; color: white; border-radius: 4px; cursor: pointer; }
+        .btn-secondary { background: #862128; }
+        #test-modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+        #test-dropdown { display: none; position: absolute; background: white; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .dropdown-container { position: relative; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>Debug Test Page</h1>
+
+    <h2>Modal Test</h2>
+    <button class="btn" onclick="showTestModal()">Open Test Modal</button>
+    <div id="test-modal">
+        <div style="background: white; padding: 20px; border-radius: 8px;">
+            <h3>Test Modal</h3>
+            <p>This is a test modal.</p>
+            <button class="btn" onclick="hideTestModal()">Close</button>
+        </div>
+    </div>
+
+    <h2>Dropdown Test</h2>
+    <div class="dropdown-container">
+        <button class="btn btn-secondary" onclick="toggleTestDropdown()">
+            Select Option <span>▼</span>
+        </button>
+        <div id="test-dropdown">
+            <button onclick="selectTestOption('Option 1')">Option 1</button>
+            <button onclick="selectTestOption('Option 2')">Option 2</button>
+        </div>
+    </div>
+
+    <script>
+        function showTestModal() {
+            console.log('showTestModal called');
+            document.getElementById('test-modal').style.display = 'flex';
+        }
+
+        function hideTestModal() {
+            console.log('hideTestModal called');
+            document.getElementById('test-modal').style.display = 'none';
+        }
+
+        function toggleTestDropdown() {
+            console.log('toggleTestDropdown called');
+            const dropdown = document.getElementById('test-dropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function selectTestOption(option) {
+            console.log('selectTestOption called with:', option);
+            const button = document.querySelector('[onclick="toggleTestDropdown()"]');
+            // Fix the text update issue
+            button.childNodes[0].textContent = option + ' ';
+            document.getElementById('test-dropdown').style.display = 'none';
+        }
+
+        console.log('Debug test page loaded');
+    </script>
+</body>
+</html>

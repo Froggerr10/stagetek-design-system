@@ -1,0 +1,16 @@
+.stagetek-label {
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-medium);
+  color: var(--stagetek-black);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.stagetek-label--sm { font-size: var(--font-size-sm); }
+.stagetek-label--md { font-size: var(--font-size-base); }
+.stagetek-label--lg { font-size: var(--font-size-lg); }
+
+.stagetek-label__required {
+  color: var(--stagetek-red-primary);
+  margin-left: var(--space-1);
+}

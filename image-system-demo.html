@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAGETEK Image System - Demonstração</title>
+    <link rel="stylesheet" href="stagetek-design-system.css">
+    <style>
+        /* Demo-specific styles */
+        body {
+            padding: var(--space-8) 0;
+        }
+
+        .demo-section {
+            margin: var(--space-16) 0;
+        }
+
+        .demo-placeholder-img {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e90101 0%, #862128 50%, #63141a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: var(--font-size-2xl);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Force hover effects to work on placeholder divs */
+        .stagetek-image-container--zoom:hover .demo-placeholder-img {
+            transform: scale(1.05);
+        }
+
+        .stagetek-image-container--fade:hover .demo-placeholder-img {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button id="dark-mode-toggle" class="btn btn-outline" style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; align-items: center; gap: var(--space-2);" aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span>Dark</span>
+    </button>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="text-center mb-16">
+            <!-- Logo STAGETEK -->
+            <div style="margin-bottom: var(--space-8);">
+                <img src="./public/assets/logos/SVG/STAGETEK_logo-11.svg"
+                     alt="STAGETEK"
+                     class="stagetek-logo"
+                     style="height: 120px; width: auto; margin: 0 auto; display: block;"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="width: 200px; height: 80px; background: var(--stagetek-red-primary); margin: 0 auto; border-radius: var(--radius-lg); display: none; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: var(--font-size-2xl); letter-spacing: 0.1em;">STAGETEK</div>
+            </div>
+            <style>
+                /* Logo adapts to theme - preto no light, branco no dark */
+                .stagetek-logo {
+                    filter: brightness(0) saturate(100%);
+                }
+                [data-theme="dark"] .stagetek-logo {
+                    filter: brightness(0) saturate(100%) invert(1);
+                }
+            </style>
+            <h1 class="heading-1">Sistema de Imagens</h1>
+            <p class="body-large" style="color: var(--stagetek-gray);">
+                Pipeline responsivo para portfólio de equipamentos e projetos
+            </p>
+        </section>
+
+        <!-- Example 1: Basic Image Container -->
+        <section class="demo-section">
+            <h2 class="heading-2">1. Container Básico com Aspect Ratio</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Controle automático de proporção de aspecto (16:9, 4:3, 1:1, etc.)
+            </p>
+
+            <div class="grid-3">
+                <div>
+                    <p class="caption mb-4">16:9 (Widescreen)</p>
+                    <div class="stagetek-image-container stagetek-image-container--16-9">
+                        <div class="demo-placeholder-img">16:9</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="caption mb-4">4:3 (Standard)</p>
+                    <div class="stagetek-image-container stagetek-image-container--4-3">
+                        <div class="demo-placeholder-img">4:3</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="caption mb-4">1:1 (Quadrado)</p>
+                    <div class="stagetek-image-container stagetek-image-container--1-1">
+                        <div class="demo-placeholder-img">1:1</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: Hover Effects -->
+        <section class="demo-section">
+            <h2 class="heading-2">2. Efeitos de Hover</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Zoom e fade automáticos ao passar o mouse
+            </p>
+
+            <div class="grid-2">
+                <div>
+                    <p class="caption mb-4">Zoom Effect</p>
+                    <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                        <div class="demo-placeholder-img">HOVER ZOOM</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="caption mb-4">Fade Effect</p>
+                    <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--fade">
+                        <div class="demo-placeholder-img">HOVER FADE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 3: Image with Badge -->
+        <section class="demo-section">
+            <h2 class="heading-2">3. Imagens com Badges</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Tags visuais para destacar conteúdo (NEW, FEATURED, etc.)
+            </p>
+
+            <div class="grid-3">
+                <div class="stagetek-image-container stagetek-image-container--16-9">
+                    <div class="demo-placeholder-img">Show 1</div>
+                    <div class="stagetek-image-badge">NEW</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9">
+                    <div class="demo-placeholder-img">Show 2</div>
+                    <div class="stagetek-image-badge stagetek-image-badge--featured">FEATURED</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9">
+                    <div class="demo-placeholder-img">Show 3</div>
+                    <div class="stagetek-image-badge stagetek-image-badge--new">EXCLUSIVE</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 4: Image with Overlay Info -->
+        <section class="demo-section">
+            <h2 class="heading-2">4. Overlay com Informações</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Informações aparecem ao passar o mouse sobre a imagem
+            </p>
+
+            <div class="grid-2">
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img">Rock Festival 2025</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Rock Festival 2025</div>
+                        <div class="stagetek-image-overlay__description">São Paulo • 15 de Março</div>
+                    </div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img">Jazz Night</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Jazz Night Experience</div>
+                        <div class="stagetek-image-overlay__description">Rio de Janeiro • 22 de Abril</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 5: Image with Caption -->
+        <section class="demo-section">
+            <h2 class="heading-2">5. Legendas</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Legendas abaixo da imagem ou em overlay
+            </p>
+
+            <div class="grid-2">
+                <div>
+                    <p class="caption mb-4">Legenda Padrão</p>
+                    <div class="stagetek-image-container stagetek-image-container--4-3">
+                        <div class="demo-placeholder-img">Palco Principal</div>
+                    </div>
+                    <div class="stagetek-image-caption">
+                        Show principal com capacidade para 50 mil pessoas
+                    </div>
+                </div>
+                <div>
+                    <p class="caption mb-4">Legenda Overlay</p>
+                    <div class="stagetek-image-container stagetek-image-container--4-3">
+                        <div class="demo-placeholder-img">Backstage VIP</div>
+                        <div class="stagetek-image-caption stagetek-image-caption--overlay">
+                            Área exclusiva para convidados especiais
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 6: Image Grids -->
+        <section class="demo-section">
+            <h2 class="heading-2">6. Layouts de Grid</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Grids responsivos 2, 3 ou 4 colunas
+            </p>
+
+            <h3 class="heading-4 mt-12 mb-4">Grid 2 Colunas</h3>
+            <div class="stagetek-image-grid stagetek-image-grid--2col">
+                <div class="stagetek-image-container stagetek-image-container--16-9">
+                    <div class="demo-placeholder-img">1</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9">
+                    <div class="demo-placeholder-img">2</div>
+                </div>
+            </div>
+
+            <h3 class="heading-4 mt-12 mb-4">Grid 3 Colunas</h3>
+            <div class="stagetek-image-grid stagetek-image-grid--3col">
+                <div class="stagetek-image-container stagetek-image-container--4-3">
+                    <div class="demo-placeholder-img">1</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--4-3">
+                    <div class="demo-placeholder-img">2</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--4-3">
+                    <div class="demo-placeholder-img">3</div>
+                </div>
+            </div>
+
+            <h3 class="heading-4 mt-12 mb-4">Grid 4 Colunas</h3>
+            <div class="stagetek-image-grid stagetek-image-grid--4col">
+                <div class="stagetek-image-container stagetek-image-container--1-1">
+                    <div class="demo-placeholder-img">1</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--1-1">
+                    <div class="demo-placeholder-img">2</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--1-1">
+                    <div class="demo-placeholder-img">3</div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--1-1">
+                    <div class="demo-placeholder-img">4</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 7: Featured Layout -->
+        <section class="demo-section">
+            <h2 class="heading-2">7. Layout Featured (Destaque)</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Primeira imagem ocupa espaço maior
+            </p>
+
+            <div class="stagetek-image-grid stagetek-image-grid--featured">
+                <div class="stagetek-image-container">
+                    <div class="demo-placeholder-img">DESTAQUE</div>
+                    <div class="stagetek-image-badge stagetek-image-badge--featured">MAIN</div>
+                </div>
+                <div class="stagetek-image-container">
+                    <div class="demo-placeholder-img">2</div>
+                </div>
+                <div class="stagetek-image-container">
+                    <div class="demo-placeholder-img">3</div>
+                </div>
+                <div class="stagetek-image-container">
+                    <div class="demo-placeholder-img">4</div>
+                </div>
+                <div class="stagetek-image-container">
+                    <div class="demo-placeholder-img">5</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 8: Complete Gallery Example -->
+        <section class="demo-section">
+            <h2 class="heading-2">8. Galeria de Equipamentos e Projetos</h2>
+            <p class="body-base mb-8" style="color: var(--stagetek-gray);">
+                Exemplo realista de portfólio STAGETEK - equipamentos para shows e eventos
+            </p>
+
+            <div class="stagetek-image-grid stagetek-image-grid--3col">
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img" style="font-size: var(--font-size-base);">Sistema de PA</div>
+                    <div class="stagetek-image-badge">NEW</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Line Array Pro</div>
+                        <div class="stagetek-image-overlay__description">Sistema de áudio profissional</div>
+                    </div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img" style="font-size: var(--font-size-base);">Iluminação LED</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Moving Heads LED</div>
+                        <div class="stagetek-image-overlay__description">Iluminação inteligente de palco</div>
+                    </div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img" style="font-size: var(--font-size-base);">Video Wall</div>
+                    <div class="stagetek-image-badge stagetek-image-badge--featured">FEATURED</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Painel de LED 4K</div>
+                        <div class="stagetek-image-overlay__description">Video wall modular outdoor/indoor</div>
+                    </div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img" style="font-size: var(--font-size-base);">Estrutura Treliça</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Treliças Q30</div>
+                        <div class="stagetek-image-overlay__description">Estruturas metálicas modulares</div>
+                    </div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img" style="font-size: var(--font-size-base);">Console Digital</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Mesa Digital 96 Canais</div>
+                        <div class="stagetek-image-overlay__description">Controle de áudio profissional</div>
+                    </div>
+                </div>
+                <div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom">
+                    <div class="demo-placeholder-img" style="font-size: var(--font-size-base);">Palco Modular</div>
+                    <div class="stagetek-image-badge stagetek-image-badge--new">NOVO</div>
+                    <div class="stagetek-image-overlay">
+                        <div class="stagetek-image-overlay__title">Plataformas Modulares</div>
+                        <div class="stagetek-image-overlay__description">Palcos customizáveis</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Examples -->
+        <section class="demo-section">
+            <h2 class="heading-2">📝 Exemplos de Código</h2>
+
+            <div class="card mt-8">
+                <h3 class="heading-4 mb-4">Container Básico</h3>
+                <pre style="background: var(--background-secondary); padding: var(--space-4); border-radius: var(--radius-md); overflow-x: auto; font-size: var(--font-size-sm);"><code>&lt;div class="stagetek-image-container stagetek-image-container--16-9"&gt;
+  &lt;img class="stagetek-image" src="show.jpg" alt="Show Name"&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="card mt-8">
+                <h3 class="heading-4 mb-4">Com Overlay e Badge</h3>
+                <pre style="background: var(--background-secondary); padding: var(--space-4); border-radius: var(--radius-md); overflow-x: auto; font-size: var(--font-size-sm);"><code>&lt;div class="stagetek-image-container stagetek-image-container--16-9 stagetek-image-container--zoom"&gt;
+  &lt;img class="stagetek-image" src="show.jpg" alt="Show Name"&gt;
+  &lt;div class="stagetek-image-badge"&gt;NEW&lt;/div&gt;
+  &lt;div class="stagetek-image-overlay"&gt;
+    &lt;div class="stagetek-image-overlay__title"&gt;Show Name&lt;/div&gt;
+    &lt;div class="stagetek-image-overlay__description"&gt;Date and Location&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="card mt-8">
+                <h3 class="heading-4 mb-4">Grid 3 Colunas</h3>
+                <pre style="background: var(--background-secondary); padding: var(--space-4); border-radius: var(--radius-md); overflow-x: auto; font-size: var(--font-size-sm);"><code>&lt;div class="stagetek-image-grid stagetek-image-grid--3col"&gt;
+  &lt;div class="stagetek-image-container stagetek-image-container--16-9"&gt;
+    &lt;img class="stagetek-image" src="img1.jpg" alt="Image 1"&gt;
+  &lt;/div&gt;
+  &lt;div class="stagetek-image-container stagetek-image-container--16-9"&gt;
+    &lt;img class="stagetek-image" src="img2.jpg" alt="Image 2"&gt;
+  &lt;/div&gt;
+  &lt;div class="stagetek-image-container stagetek-image-container--16-9"&gt;
+    &lt;img class="stagetek-image" src="img3.jpg" alt="Image 3"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </section>
+
+        <!-- Features Summary -->
+        <section class="demo-section">
+            <div class="card card-metric">
+                <h2 class="heading-2" style="color: white; margin-bottom: var(--space-4);">Recursos do Sistema</h2>
+                <div class="grid-3" style="gap: var(--space-6);">
+                    <div>
+                        <div style="margin-bottom: var(--space-3);">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            </svg>
+                        </div>
+                        <div style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);">Aspect Ratios</div>
+                        <div style="font-size: var(--font-size-sm); opacity: 0.9;">16:9, 4:3, 1:1, 21:9, Original</div>
+                    </div>
+                    <div>
+                        <div style="margin-bottom: var(--space-3);">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <div style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);">Lazy Loading</div>
+                        <div style="font-size: var(--font-size-sm); opacity: 0.9;">Intersection Observer + Fallback</div>
+                    </div>
+                    <div>
+                        <div style="margin-bottom: var(--space-3);">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <div style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);">Lightbox</div>
+                        <div style="font-size: var(--font-size-sm); opacity: 0.9;">Modal viewer + Navegação</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--background-secondary); border-top: 1px solid var(--border-color); padding: var(--space-12) 0; margin-top: var(--space-24); text-align: center;">
+        <div class="container">
+            <div style="color: var(--stagetek-gray); font-size: var(--font-size-sm);">
+                Built with <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle; margin: 0 4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> following <span style="color: var(--stagetek-red-primary); font-weight: var(--font-weight-medium);">Protocol Notecraft™</span> by STAGETEK Engineering Team
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Dark mode toggle for demo (standalone - no external dependencies)
+        (function() {
+            const toggleBtn = document.getElementById('dark-mode-toggle');
+            const html = document.documentElement;
+
+            // Load saved theme or default to light
+            const savedTheme = localStorage.getItem('stagetek-theme') || 'light';
+            html.setAttribute('data-theme', savedTheme);
+            updateToggleIcon(savedTheme);
+
+            function updateToggleIcon(theme) {
+                const svg = toggleBtn.querySelector('svg');
+                const span = toggleBtn.querySelector('span');
+                if (theme === 'dark') {
+                    // Sun icon para voltar ao light mode
+                    svg.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+                    span.textContent = 'Light';
+                } else {
+                    // Moon icon para ir ao dark mode
+                    svg.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+                    span.textContent = 'Dark';
+                }
+            }
+
+            // Toggle on click
+            toggleBtn.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('stagetek-theme', newTheme);
+                updateToggleIcon(newTheme);
+
+                console.log('Theme toggled to:', newTheme);
+            });
+        })();
+    </script>
+</body>
+</html>

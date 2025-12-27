@@ -1,0 +1,35 @@
+.card {
+  background: var(--stagetek-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: all var(--transition-base);
+}
+
+.card-default {
+  box-shadow: var(--shadow-base);
+}
+
+.card-default:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-metric {
+  background: var(--stagetek-red-dark);
+  color: var(--stagetek-white);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Semicircle decoration removed per user feedback */
+
+.card-elevated {
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(233, 1, 1, 0.1);
+}
+
+.card-elevated:hover {
+  box-shadow: var(--shadow-2xl);
+  transform: translateY(-4px);
+}

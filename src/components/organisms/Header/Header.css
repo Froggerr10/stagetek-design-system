@@ -1,0 +1,67 @@
+.stagetek-header {
+  background: var(--stagetek-white);
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.stagetek-header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6);
+}
+
+.stagetek-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stagetek-header__logo {
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.stagetek-header__navigation {
+  flex: 1;
+  justify-content: center;
+}
+
+.stagetek-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stagetek-header__theme-toggle {
+  padding: var(--space-2);
+  min-width: auto;
+  font-size: var(--font-size-lg);
+}
+
+/* Dark mode */
+[data-theme="dark"] .stagetek-header {
+  background: var(--stagetek-white);
+  border-bottom-color: var(--border-color);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .stagetek-header__container {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .stagetek-header__logo {
+    width: 120px;
+  }
+
+  .stagetek-header__navigation {
+    display: none;
+  }
+}

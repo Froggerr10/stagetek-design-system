@@ -1,0 +1,15 @@
+.stagetek-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.stagetek-icon--sm { font-size: 1rem; }
+.stagetek-icon--md { font-size: 1.25rem; }
+.stagetek-icon--lg { font-size: 1.5rem; }
