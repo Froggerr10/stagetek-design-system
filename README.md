@@ -47,6 +47,35 @@ STAGETEK-DESIGN-SYSTEM-V2/
 
 ---
 
+## 📦 **Peer Dependencies**
+
+This library requires the following peer dependencies to be installed in your project:
+
+```bash
+npm install react react-dom \
+  @radix-ui/react-dialog \
+  @radix-ui/react-select \
+  @radix-ui/react-checkbox \
+  @radix-ui/react-radio-group \
+  @radix-ui/react-label \
+  @radix-ui/react-separator
+```
+
+| Package | Version | Required |
+|---------|---------|----------|
+| `react` | `>=16.8.0` | ✅ |
+| `react-dom` | `>=16.8.0` | ✅ |
+| `@radix-ui/react-dialog` | `>=1.0.0` | ✅ Modal |
+| `@radix-ui/react-select` | `>=2.0.0` | ✅ Select/Combobox |
+| `@radix-ui/react-checkbox` | `>=1.0.0` | ✅ Checkbox |
+| `@radix-ui/react-radio-group` | `>=1.0.0` | ✅ RadioGroup |
+| `@radix-ui/react-label` | `>=2.0.0` | ✅ Label |
+| `@radix-ui/react-separator` | `>=1.0.0` | Optional |
+
+Radix UI primitives are used for accessible overlays and form controls (WCAG 2.1 AA). They are externalized — not bundled — keeping the library lightweight.
+
+---
+
 ## 🎯 **Design Principles**
 
 ### **Protocol Notecraft™ Compliance**
