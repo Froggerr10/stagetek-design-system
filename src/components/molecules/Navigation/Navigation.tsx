@@ -12,14 +12,19 @@ export interface NavigationProps {
   items: NavigationItem[];
   variant?: 'horizontal' | 'vertical';
   className?: string;
+  'aria-label'?: string;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
   items,
   variant = 'horizontal',
-  className = ''
+  className = '',
+  'aria-label': ariaLabel,
 }) => (
-  <nav className={`stagetek-navigation stagetek-navigation--${variant} ${className}`}>
+  <nav
+    className={`stagetek-navigation stagetek-navigation--${variant} ${className}`}
+    {...(ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {})}
+  >
     {items.map((item, index) => (
       <a
         key={index}

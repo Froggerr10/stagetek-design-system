@@ -8,3 +8,4 @@ export * from './Tabs';
 export * from './Accordion';
 export * from './Select';
 export * from './RadioGroup';
+export * from './Alert';

@@ -16,23 +16,40 @@ export interface DataTableProps {
   className?: string;
 }
 
+type AriaSortValue = 'ascending' | 'descending' | 'none';
+
+const getSortAriaValue = (
+  sortColumn: string,
+  sortDirection: 'asc' | 'desc',
+  colKey: string
+): AriaSortValue => {
+  if (sortColumn !== colKey) return 'none';
+  return sortDirection === 'asc' ? 'ascending' : 'descending';
+};
+
 export const DataTable: React.FC<DataTableProps> = ({
   columns,
   data,
   loading = false,
   onSort,
-  className = ''
+  className = '',
 }) => {
   const [sortColumn, setSortColumn] = useState<string>('');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
 
   const handleSort = (column: Column) => {
     if (!column.sortable) return;
-
     const newDirection = sortColumn === column.key && sortDirection === 'asc' ? 'desc' : 'asc';
     setSortColumn(column.key);
     setSortDirection(newDirection);
     onSort?.(column.key, newDirection);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent, column: Column) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
+      e.preventDefault();
+      handleSort(column);
+    }
   };
 
   if (loading) {
@@ -51,13 +68,17 @@ export const DataTable: React.FC<DataTableProps> = ({
             {columns.map((column) => (
               <th
                 key={column.key}
+                role="columnheader"
                 className={`stagetek-datatable__header ${column.sortable ? 'sortable' : ''} ${sortColumn === column.key ? 'sorted' : ''}`}
-                style={{ width: column.width }}
+                style={{ width: column.width, cursor: column.sortable ? 'pointer' : 'default' }}
+                tabIndex={column.sortable ? 0 : undefined}
                 onClick={() => handleSort(column)}
+                {...(column.sortable ? { onKeyDown: (e) => handleKeyDown(e, column) } : {})}
+                {...(column.sortable ? { 'aria-sort': getSortAriaValue(sortColumn, sortDirection, column.key) } : {})}
               >
                 <span>{column.title}</span>
                 {column.sortable && (
-                  <span className="stagetek-datatable__sort-icon">
+                  <span className="stagetek-datatable__sort-icon" aria-hidden="true">
                     {sortColumn === column.key ? (sortDirection === 'asc' ? '▲' : '▼') : '↕'}
                   </span>
                 )}

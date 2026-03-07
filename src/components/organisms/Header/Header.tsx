@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navigation, NavigationItem } from '../../molecules/Navigation';
-import { Button } from '../../atoms/Button';
 import './Header.css';
 
 export interface HeaderProps {
@@ -18,39 +17,54 @@ export const Header: React.FC<HeaderProps> = ({
   navigationItems = [],
   showThemeToggle = true,
   onThemeToggle,
-  className = ''
-}) => (
-  <header className={`stagetek-header ${className}`}>
-    <div className="stagetek-header__container">
-      <div className="stagetek-header__brand">
-        {logo && (
-          <img
-            src={logo}
-            alt={logoAlt}
-            className="stagetek-header__logo"
+  className = '',
+}) => {
+  const [isDark, setIsDark] = useState(false);
+
+  const handleThemeToggle = () => {
+    setIsDark((prev) => !prev);
+    onThemeToggle?.();
+  };
+
+  return (
+    <header className={`stagetek-header ${className}`} role="banner">
+      <a href="#main-content" className="skip-nav">
+        Pular para conteúdo
+      </a>
+      <div className="stagetek-header__container">
+        <div className="stagetek-header__brand">
+          {logo && (
+            <img
+              src={logo}
+              alt={logoAlt}
+              className="stagetek-header__logo"
+            />
+          )}
+        </div>
+
+        {navigationItems.length > 0 && (
+          <Navigation
+            items={navigationItems}
+            variant="horizontal"
+            aria-label="Navegação principal"
+            className="stagetek-header__navigation"
           />
         )}
-      </div>
 
-      {navigationItems.length > 0 && (
-        <Navigation
-          items={navigationItems}
-          variant="horizontal"
-          className="stagetek-header__navigation"
-        />
-      )}
-
-      <div className="stagetek-header__actions">
-        {showThemeToggle && (
-          <Button
-            variant="ghost"
-            {...(onThemeToggle !== undefined && { onClick: onThemeToggle })}
-            className="stagetek-header__theme-toggle"
-          >
-            🌙
-          </Button>
-        )}
+        <div className="stagetek-header__actions">
+          {showThemeToggle && (
+            <button
+              type="button"
+              onClick={handleThemeToggle}
+              aria-label={isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro'}
+              aria-pressed={isDark}
+              className="stagetek-header__theme-toggle"
+            >
+              <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
+            </button>
+          )}
+        </div>
       </div>
-    </div>
-  </header>
-);
+    </header>
+  );
+};
