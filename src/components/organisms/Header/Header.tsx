@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
         {showThemeToggle && (
           <Button
             variant="ghost"
-            onClick={onThemeToggle}
+            {...(onThemeToggle !== undefined && { onClick: onThemeToggle })}
             className="stagetek-header__theme-toggle"
           >
             🌙

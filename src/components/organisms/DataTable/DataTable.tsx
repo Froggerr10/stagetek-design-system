@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, type ReactNode } from 'react';
 import './DataTable.css';
 
 export interface Column {
@@ -10,7 +10,7 @@ export interface Column {
 
 export interface DataTableProps {
   columns: Column[];
-  data: Record<string, any>[];
+  data: Record<string, ReactNode>[];
   loading?: boolean;
   onSort?: (key: string, direction: 'asc' | 'desc') => void;
   className?: string;

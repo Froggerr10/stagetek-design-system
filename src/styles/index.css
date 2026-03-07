@@ -13,7 +13,4 @@ body {
   padding: 0;
 }
 
-/* Import component styles */
-@import '../components/atoms/Button/Button.module.css';
-@import '../components/atoms/Input/Input.module.css';
-@import '../components/atoms/Card/Card.module.css';
+/* Component styles are imported via JS in each component file */

@@ -1,0 +1,6 @@
+dist/
+node_modules/
+test-compilation.tsx
+*.js
+*.mjs
+*.cjs

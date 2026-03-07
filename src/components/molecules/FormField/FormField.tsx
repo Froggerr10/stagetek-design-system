@@ -1,5 +1,5 @@
 import React from 'react';
-import { Input } from '../../atoms/Input';
+import { Input, InputProps } from '../../atoms/Input';
 import { Label } from '../../atoms/Label';
 import './FormField.css';
 
@@ -9,7 +9,7 @@ export interface FormFieldProps {
   error?: string;
   required?: boolean;
   className?: string;
-  inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
+  inputProps?: InputProps;
 }
 
 export const FormField: React.FC<FormFieldProps> = ({

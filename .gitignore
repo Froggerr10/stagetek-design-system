@@ -14,3 +14,40 @@ build/
 .DS_Store
 Thumbs.db
 nul
+
+# Environment & Secrets (AIOX)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Dependencies (AIOX)
+node_modules
+
+# Build & Logs (AIOX)
+logs/
+
+# IDE & OS (AIOX)
+.idea/
+*.swp
+
+# AIOX Local (AIOX)
+.aiox-core/local/
+.claude/settings.local.json
+.aiox/install-log.txt
+
+# Framework / tool directories (not part of design system)
+.aiox-core/
+.aiox/
+.antigravity/
+.codex/
+.cursor/
+.gemini/
+AGENTS.md
+
+# Test coverage output
+coverage/
+
+# BROWNFIELD state (AIOX internal)
+docs/BROWNFIELD-WORKFLOW-STATE.md
