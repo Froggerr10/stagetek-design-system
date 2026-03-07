@@ -1,0 +1,31 @@
+.radio-group { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.radio-root {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--stagetek-gray);
+  border-radius: 50%;
+  background: var(--stagetek-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--transition-base);
+}
+
+.radio-root[data-state='checked'] { border-color: var(--stagetek-red-primary); }
+.radio-root[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.radio-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--stagetek-red-primary);
+}

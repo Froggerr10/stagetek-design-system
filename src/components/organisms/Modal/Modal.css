@@ -1,0 +1,54 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  animation: stagetek-fade-in 0.2s ease;
+}
+
+.modal-content {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--stagetek-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  padding: var(--space-6);
+  width: 90%; max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 1001;
+  animation: stagetek-scale-in 0.3s ease;
+}
+
+.modal-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--stagetek-black);
+}
+
+.modal-content [aria-label="Fechar modal"] {
+  position: absolute;
+  top: var(--space-4); right: var(--space-4);
+  background: none; border: none;
+  font-size: var(--font-size-2xl);
+  color: var(--stagetek-gray);
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.modal-content [aria-label="Fechar modal"]:hover {
+  background: rgba(233, 1, 1, 0.1);
+  color: var(--stagetek-red-primary);
+}
+
+@keyframes stagetek-fade-in {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+@keyframes stagetek-scale-in {
+  from { transform: translate(-50%, -50%) scale(0.95); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
