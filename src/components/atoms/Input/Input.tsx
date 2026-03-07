@@ -1,41 +1,17 @@
 import React from 'react';
 
-export interface InputProps {
-  type?: 'text' | 'password' | 'email' | 'number';
-  placeholder?: string;
-  value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  disabled?: boolean;
-  error?: boolean;
-  className?: string;
-  id?: string;
-  name?: string;
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  error?: string;
+  label?: string;
 }
 
-export const Input: React.FC<InputProps> = ({
-  type = 'text',
-  placeholder,
-  value,
-  onChange,
-  disabled = false,
-  error = false,
-  className = '',
-  id,
-  name
-}) => {
-  const baseClasses = 'input';
-  const stateClasses = error ? 'input-error' : '';
-
+export const Input = ({ error, id, className = '', ...props }: InputProps) => {
+  const errorId = error && id ? `${id}-error` : undefined;
   return (
-    <input
-      type={type}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      disabled={disabled}
-      className={`${baseClasses} ${stateClasses} ${className}`}
-      id={id}
-      name={name}
-    />
+    <div className="input-wrapper">
+      <input id={id} aria-invalid={error ? true : undefined} aria-describedby={errorId}
+        className={`input ${error ? 'input-error' : ''} ${className}`} {...props} />
+      {error && <span id={errorId} role="alert" className="error-msg">{error}</span>}
+    </div>
   );
 };

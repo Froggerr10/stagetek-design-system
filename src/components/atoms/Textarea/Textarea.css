@@ -1,0 +1,18 @@
+.textarea {
+  font-family: var(--font-content, sans-serif);
+  border: 1px solid var(--stagetek-gray);
+  border-radius: 4px;
+  padding: 8px 12px;
+  width: 100%;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.textarea[aria-invalid='true'] { border-color: var(--stagetek-error, #c00); }
+
+.textarea-error {
+  color: var(--stagetek-error, #c00);
+  font-size: var(--font-size-sm);
+  display: block;
+  margin-top: 4px;
+}

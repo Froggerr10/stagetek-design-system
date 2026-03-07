@@ -1,41 +1,17 @@
 import React from 'react';
 
-export interface ButtonProps {
-  children: React.ReactNode;
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'outline' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
-  disabled?: boolean;
-  onClick?: () => void;
-  className?: string;
+  loading?: boolean;
 }
 
-export const Button: React.FC<ButtonProps> = ({
-  children,
-  variant = 'primary',
-  size = 'md',
-  disabled = false,
-  onClick,
-  className = ''
-}) => {
-  const baseClasses = 'btn';
-  const variantClasses = {
-    primary: 'btn-primary',
-    outline: 'btn-outline',
-    ghost: 'btn-ghost'
-  };
-  const sizeClasses = {
-    sm: 'btn-sm',
-    md: 'btn-md',
-    lg: 'btn-lg'
-  };
-
-  return (
-    <button
-      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
-};
+export const Button = ({ children, variant = 'primary', size = 'md', disabled, loading, type = 'button', className = '', ...props }: ButtonProps) => (
+  <button
+    type={type} className={`btn btn-${variant} btn-${size} ${className}`}
+    disabled={disabled || loading} aria-disabled={disabled || loading} aria-busy={loading || undefined}
+    {...props}
+  >
+    {children}
+  </button>
+);

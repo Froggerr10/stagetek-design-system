@@ -34,3 +34,10 @@
 .input::placeholder {
   color: var(--stagetek-gray);
 }
+
+.error-msg {
+  color: var(--stagetek-error, #c00);
+  font-size: var(--font-size-sm);
+  margin-top: 4px;
+  display: block;
+}

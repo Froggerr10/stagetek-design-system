@@ -8,3 +8,4 @@ export { LoadingSpinner, type LoadingSpinnerProps } from './LoadingSpinner';
 export { Toast, type ToastProps } from './Toast';
 export { Modal, type ModalProps } from './Modal';
 export { Dropdown, type DropdownProps, type DropdownOption } from './Dropdown';
+export { Textarea, type TextareaProps } from './Textarea';
